@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Library | Work Simplr</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="27 ready-to-run SprintWork project templates. Browse examples, then talk through the work you need. Every project is paid, QA'd, and scored on real work.">
+<style>
+/* Layout: same navy brand world as Talent Test Drive. A catalog: filter bar on top,
+   cards grouped by business function, a detail drawer per template, and a brief builder at the end. */
+:root {
+  color-scheme: dark;
+  --ink: #081A30;
+  --ink-2: #0A2342;
+  --ink-3: #10305A;
+  --line: rgba(173, 196, 226, 0.16);
+  --text: #EEF2F8;
+  --muted: #A9B8CE;
+  --orange: #ff8a3c;
+  --orange-2: #F08C4E;
+  --orange-soft: rgba(224, 123, 57, 0.14);
+  --ready: #6FCFA0;
+  --display: system-ui, sans-serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+a { color: var(--orange-2); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--orange-2); outline-offset: 2px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 750; line-height: 1.1; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 68px); }
+h2 { font-size: clamp(28px, 3.6vw, 40px); }
+h3 { font-size: 22px; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-2); }
+.lede { font-size: 19px; color: var(--muted); max-width: 64ch; }
+.note { font-size: 14px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(8, 26, 48, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--orange); color: var(--ink); display: grid; place-items: center; font-family: var(--display); font-size: 20px; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a.link { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 12px; border-radius: 6px; }
+.nav a.link:hover, .nav a.link.on { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+@media (max-width: 860px) { .nav a.link { display: none; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange); color: var(--ink); text-decoration: none; font: inherit; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 8px; border: 0; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; }
+.btn:hover { background: var(--orange-2); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--orange); background: var(--orange-soft); }
+.btn.sm { font-size: 14px; padding: 8px 14px; }
+
+/* Hero */
+.hero { padding-block: 64px 40px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -200px; top: -200px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(224, 123, 57, 0.16), rgba(224, 123, 57, 0) 70%); pointer-events: none; animation: glow 9s ease-in-out infinite; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 48px; align-items: end; position: relative; z-index: 1; }
+.hero-copy { display: grid; gap: 20px; }
+.hero-copy > * { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+@font-face { font-family: Caveat; src: url('/review-media/Caveat_700Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+.hero h1 em { font-family: Caveat, "Segoe Print", cursive; font-size: 1.14em; font-weight: 700; font-style: italic; letter-spacing: 0; color: var(--orange); }
+.hero .library-book, .drawer .library-book { background: var(--orange); border: 2px solid #fffaf2; border-radius: 12px; color: #102741; font-weight: 800; text-align: center; }
+.hero .library-book:hover, .drawer .library-book:hover { background: #ffad78; }
+.every { border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2); padding: 22px; display: grid; gap: 10px; animation: rise 0.8s 0.2s cubic-bezier(.2,.7,.2,1) both; }
+.every h3 { font-size: 20px; }
+.every ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.every li { padding: 9px 0 9px 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); position: relative; }
+.every li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 2px; background: var(--orange); }
+.every li b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* Filter bar */
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(8, 26, 48, 0.95); backdrop-filter: blur(10px); border-block: 1px solid var(--line); }
+.filters .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: center; padding-block: 12px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; min-width: 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--ink-2); color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+.chip:hover { color: var(--text); border-color: rgba(224, 123, 57, 0.5); }
+.chip[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--ink); font-weight: 600; }
+.chip .ct { font-family: var(--mono); font-size: 12px; margin-left: 6px; opacity: 0.75; }
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: 15px; padding: 9px 14px 9px 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-2); color: var(--text); }
+.search input::placeholder { color: var(--muted); }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--muted); fill: none; }
+@media (max-width: 760px) { .filters .wrap { grid-template-columns: 1fr; gap: 10px; } }
+
+/* Catalog */
+.catalog { padding-block: 40px 72px; display: grid; gap: 64px; }
+.cat { display: grid; gap: 22px; scroll-margin-top: 80px; }
+.cat-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.cat-head p { color: var(--muted); font-size: 16px; max-width: 60ch; }
+.cat-head .count { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 12px; min-width: 0; transition: transform 0.2s ease, border-color 0.2s ease; animation: rise 0.5s cubic-bezier(.2,.7,.2,1) both; }
+.card:hover { transform: translateY(-4px); border-color: rgba(224, 123, 57, 0.6); }
+.card h3 { font-size: 21px; }
+.card .blurb { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.card .deliv { font-size: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.card .deliv span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.facts b { color: var(--text); font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-2); border: 1px solid rgba(224, 123, 57, 0.3); }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card-foot .tier { font-size: 12px; color: var(--muted); }
+.card.custom { border-style: dashed; background: transparent; grid-template-rows: auto auto 1fr auto; }
+.card.custom ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.card.custom li::before { content: "+ "; color: var(--orange-2); font-family: var(--mono); }
+.empty { text-align: center; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+/* Drawer */
+.scrim { position: fixed; inset: 0; background: rgba(3, 10, 20, 0.6); z-index: 80; animation: fade 0.2s ease both; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); z-index: 90; background: var(--ink-2); border-left: 1px solid var(--line); overflow-y: auto; animation: slide 0.3s cubic-bezier(.2,.7,.2,1) both;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) 24px; display: grid; gap: 22px; align-content: start; }
+.drawer .close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); background: transparent; border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 18px; }
+.drawer h2 { font-size: 32px; padding-right: 44px; }
+.drawer h4 { margin: 0 0 8px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-2); }
+.drawer .facts { font-size: 13px; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.plan li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.plan li span { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+.dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.dlist li { padding-left: 18px; position: relative; }
+.dlist li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; background: var(--orange); }
+.skillrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill { font-size: 13px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.skill.on { border-color: var(--ready); color: var(--text); }
+.skill.on::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ready); margin-right: 6px; vertical-align: middle; }
+.guard { font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+
+/* Brief builder */
+.builder-band { background: var(--ink-2); border-top: 1px solid var(--line); padding-block: 80px; scroll-margin-top: 80px; }
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 900px) { .builder { grid-template-columns: 1fr; } }
+.form { display: grid; gap: 14px; }
+.form label { font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+.form input, .form textarea, .form select { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--ink); color: var(--text); width: 100%; }
+.form textarea { min-height: 76px; resize: vertical; }
+.brief-out { border: 1px solid var(--orange); border-radius: 14px; background: var(--ink); padding: 22px; display: grid; gap: 14px; }
+.brief-out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; color: var(--text); max-height: 460px; overflow: auto; }
+.brief-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@keyframes rise { from { transform: translateY(16px); opacity: 0.001; } to { transform: none; opacity: 1; } }
+@keyframes glow { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide { from { transform: translateX(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Project Library · SprintWork templates</p>
+        <h1>Pick the work. <em>We bring the team.</em></h1>
+        <p class="lede">27 project templates our Sprint-Terns run every day, grouped by business function. Use one as a starting point or tailor it with us on a call. Every template shows the team size, hours, deliverable and the skills we score.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#library">Browse templates</a><a class="btn library-book" href="https://calendar.app.google/9bunhtmcgdNbGzwr8" target="_blank" rel="noopener noreferrer">Book 15 min. Clear your plate.</a></div>
+      </div>
+      <aside class="every" aria-label="Included with every project">
+        <h3>Every project includes</h3>
+        <ul>
+          <li><b>A vetted team in 72 hours,</b> paid and trained for your work</li>
+          <li><b>Daily management and QA</b> on every output</li>
+          <li><b>We act as employer of record</b></li>
+          <li><b>An evidence record</b> on every student, scored 1 to 4</li>
+          <li><b>An AI-use note</b> on every deliverable</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="filters" id="library">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <label class="search"><span class="sr" hidden>Search templates</span>
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search templates, e.g. prospect list" aria-label="Search templates">
+      </label>
+    </div>
+  </div>
+
+  <div class="wrap catalog" id="catalog" aria-live="polite"></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Work Simplr · Transition as a Service · Castle Rock, Colorado</span>
+    <span>7,000+ projects delivered · about 90% repeat clients</span>
+  </div>
+</footer>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden></aside>
+
+<script>
+(function () {
+  var SKILLS = ['Delegate', 'Brief', 'Verify', 'Files and data', 'Connect tools', 'Use it responsibly', 'Improve and reuse'];
+  var CATS = [
+    { id: 'research', name: 'Research + Strategy', blurb: 'Market, industry and competitor work your strategy team never has time for.' },
+    { id: 'data', name: 'Data + QA', blurb: 'Collect, clean, validate and label data at volume, with every change logged.' },
+    { id: 'sales', name: 'Sales + BD', blurb: 'Prospect lists, CRM cleanup and account research your reps can use on Monday.' },
+    { id: 'marketing', name: 'Marketing + Content', blurb: 'Audits, calendars and drafts, checked for accuracy and brand voice.' },
+    { id: 'finance', name: 'Finance + Accounting', blurb: 'Compile, benchmark and document. Public and non-regulated data only.' },
+    { id: 'ops', name: 'Operations', blurb: 'Map how work gets done, find what to automate, and write it down.' },
+    { id: 'ux', name: 'User Testing + UX', blurb: 'Real users testing your app, portal or site, with findings ranked by severity.' },
+    { id: 'hr', name: 'HR + Early Careers', blurb: 'Skills mapping, campus research and program benchmarks for your talent team.' },
+    { id: 'ai', name: 'AI Evaluation', blurb: 'Human review of AI outputs, prompts and workflows before your customers see them.' }
+  ];
+  // team, hours = per student, weeks
+  var P = [
+    ['research','Industry landscape scan','Map the players, size signals and trends in one market your team is entering or watching.','A sourced landscape deck and a company table','4-6',20,4,[2,3,4],['Market research','Synthesis','Source checking'],['Scope the market and sources with you','Collect company and trend data','Verify every figure against its source','Synthesize into deck, present findings'],['The market or segment','Companies you already track','Your audience for the readout']],
+    ['research','Competitor benchmarking','Compare 5 to 15 competitors on product, pricing, positioning and messaging.','A side-by-side comparison table and gap memo','3-5',20,4,[1,2,3],['Competitive analysis','Attention to detail','Business writing'],['Pick competitors and criteria together','Pull public facts on each','Check every fact, flag what is missing','Write the so-what: gaps you could own'],['Competitor list or criteria','Your own positioning','Questions leadership is asking']],
+    ['research','Company profiles at scale','Research and summarize hundreds of organizations against a fixed template.','A profile database with a source on every field','10-25',20,4,[3,4,7],['Structured research','Consistency','Data entry QA'],['Lock the template and field rules','Profile in batches with daily QA','Second-pass review on a sample','Deliver database and coverage report'],['The list of organizations','Fields and definitions','Sample of a finished profile']],
+    ['data','Data validation and cleanup','Clean a messy dataset without touching the original. Duplicates, blanks, mixed formats.','A cleaned copy, change log and before and after counts','3-6',20,4,[3,4,6],['Spreadsheet skills','Data quality','Documentation'],['Describe the data and every problem found','You approve the fixes','Clean the copy, log each change','Reconcile totals and hand off'],['The dataset (copy)','What each column means','Rules for edge cases']],
+    ['data','Rankings and directory data collection','Gather and verify structured data from public sources for a ranking, directory or index.','A verified dataset ready to publish or score','20-60',20,4,[3,4,7],['Research accuracy','Process discipline','Source checking'],['Set collection rules and source list','Collect with double entry on key fields','Resolve conflicts, document decisions','Deliver dataset and methodology notes'],['Entities to cover','Data dictionary','Publication deadline']],
+    ['data','AI training data QA and labeling','Label, rate or correct data to your guidelines, with agreement checks between raters.','A labeled set with rater agreement report','5-20',20,4,[3,6,7],['Guideline adherence','Judgment','Consistency'],['Train raters on your guidelines','Calibrate on a gold set','Label with overlap for agreement','Deliver set, agreement scores and edge cases'],['Labeling guidelines','A gold set or examples','Volume and format']],
+    ['sales','Prospect list build','Find and qualify accounts and contacts that match your ideal customer profile.','A CRM-ready list with fit scores and sources','3-6',20,4,[1,4,5],['Lead research','Qualification','CRM hygiene'],['Turn your ICP into search rules','Build the list in batches','Verify contacts and fit','Deliver CRM import file and top-50 notes'],['Ideal customer profile','Territories or exclusions','CRM field format']],
+    ['sales','CRM cleanup and enrichment','Dedupe, standardize and fill gaps in your CRM records.','A clean import file and change log','3-5',20,4,[3,4,6],['Data cleaning','CRM tools','Attention to detail'],['Export a copy and audit problems','Agree merge and naming rules','Clean, enrich and log changes','Reconcile counts and import plan'],['CRM export (no sensitive fields)','Field rules','Who approves merges']],
+    ['sales','Account research briefs','One-page briefs on target accounts before your team calls them.','A brief per account in your template','3-6',20,4,[2,3,7],['Business research','Summarizing','Writing for sales'],['Agree the brief template','Research accounts in priority order','QA each brief for accuracy','Deliver briefs and a talk-track summary'],['Target account list','Brief template or example','What your reps ask first']],
+    ['marketing','Competitor content audit','Review competitors’ web, social and email content for themes, cadence and gaps.','An audit table and a ranked list of content gaps','3-5',20,4,[2,3,4],['Content analysis','Social media','Insight writing'],['Pick channels and competitors','Catalog content over 90 days','Code themes and performance signals','Deliver gaps and ideas, ranked'],['Competitors and channels','Your own recent content','Goals for next quarter']],
+    ['marketing','Content calendar and drafts','Plan a month of posts or emails and draft them in your voice.','A calendar plus edited drafts ready for review','2-4',20,4,[2,6,7],['Copywriting','Brand voice','Planning'],['Build a style file from your samples','Plan the calendar with you','Draft and fact-check every piece','Revise on your edits, deliver final set'],['Brand guide or samples','Topics and dates','Who approves']],
+    ['marketing','AI search readiness audit','Check how your products show up in AI search and where your site content falls short.','A findings report with page-level fixes','3-6',20,4,[2,3,5],['AI search','Site taxonomy','Testing discipline'],['Set the question set and AI tools','Run and record answers across tools','Map gaps to pages and taxonomy','Deliver fixes ranked by impact'],['Product categories','Key pages','Competitors to compare']],
+    ['finance','Financial data compilation','Organize and summarize financial data from reports and filings into one clean view.','A sourced workbook and summary memo','2-4',20,4,[3,4,6],['Financial literacy','Excel','Accuracy'],['Agree sources and structure','Compile with page-level sources','Tie out totals, flag breaks','Deliver workbook and memo'],['Reports or filings to use','Template or metrics','Period covered']],
+    ['finance','Peer benchmarking from public filings','Compare your metrics to 5 to 20 peers using public data.','A benchmark table with definitions and charts','3-5',20,4,[1,3,4],['Financial analysis','Definitions','Charting'],['Pick peers and exact metric definitions','Pull data from filings','Check every number against its source','Chart and summarize where you stand'],['Peer list','Metric definitions','Your own figures if comparing']],
+    ['finance','Process and controls checklist','Document a finance process and build checklists, including checks for AI-generated content.','A process map and review checklists','2-4',20,4,[1,6,7],['Process documentation','Controls thinking','Clear writing'],['Interview owners, map current steps','Draft checklists and controls','Test the checklist on a real cycle','Revise and deliver the final version'],['Process owners for interviews','Current docs','Known pain points']],
+    ['ops','Process mapping and automation opportunities','Map a manual, spreadsheet-heavy process and find what to automate first.','A current-state map and ranked automation list','2-4',20,4,[1,5,7],['Process analysis','Automation tools','Business case'],['Shadow the process and map it','Time each step','Score automation options','Deliver a ranked list with time saved'],['Process and owners','Tools you already use','Volume and frequency']],
+    ['ops','SOP and user manual refresh','Review and rewrite outdated documentation so new people can follow it.','Updated SOPs or manual, tested by a new user','2-4',20,4,[2,3,7],['Technical writing','Testing','Clarity'],['Audit current docs for gaps','Rewrite in plain steps','Have a new user follow each one','Fix what failed and deliver'],['Current docs','Access to the process or tool','Who signs off']],
+    ['ops','Vendor and tool comparison','Compare software or vendors against your requirements and price.','A scored comparison and recommendation memo','2-4',20,4,[1,2,3],['Requirements','Research','Decision memos'],['Turn needs into weighted criteria','Research each option','Verify claims, note gaps','Score and write the recommendation'],['Requirements and budget','Vendors on your list','Decision date']],
+    ['ux','App or client portal usability testing','Students test your app or portal on real tasks and report what breaks.','A findings report ranked by severity, with clips','5-15',15,4,[3,6,7],['Usability testing','Bug reporting','Observation'],['Write tasks and test plan with you','Run sessions and record issues','De-duplicate and rank by severity','Deliver report and readout'],['Test environment or build','Key tasks to test','Who fixes what']],
+    ['ux','Website content QA','Check every page for broken links, outdated copy, errors and consistency.','A page-by-page issue log and fix list','3-6',20,4,[3,4,6],['QA','Attention to detail','Documentation'],['Crawl and inventory pages','Check against your rules','Log issues with screenshots','Verify fixes after you ship'],['Site URL and scope','Brand and style rules','Issue tracker format']],
+    ['ux','Survey and interview synthesis','Turn raw survey responses or interview notes into themes and quotes.','A themes report with counts and quotes','2-4',20,4,[3,4,6],['Qualitative analysis','Coding','Writing'],['Agree the questions you need answered','Code responses with a second coder','Count and check themes','Deliver report and quote bank'],['Raw responses or transcripts (de-identified)','Research questions','Audience for findings']],
+    ['hr','Job description to skills mapping','Map your entry-level postings to the skills you actually screen for.','A posting-by-skill matrix and rewrite suggestions','2-4',20,4,[2,3,4],['Skills taxonomy','HR research','Analysis'],['Agree the skills framework','Code every posting line by line','Check coding with a second reviewer','Deliver matrix and rewrite ideas'],['Job postings','Your competency model if any','Roles in scope']],
+    ['hr','Campus and club research','Find the schools, programs and student organizations that match your hiring targets.','A target list with contacts and fit notes','3-5',20,4,[1,3,4],['Research','Outreach prep','Data organization'],['Set target majors, regions and criteria','Research schools and clubs','Verify contacts and activity','Deliver ranked list and outreach notes'],['Hiring targets','Schools you already visit','Budget or travel limits']],
+    ['hr','Early-career program benchmarking','Compare your internship or analyst program to peers on pay, format and conversion.','A benchmark table and program recommendations','2-4',20,4,[1,2,3],['Benchmarking','HR programs','Recommendations'],['Pick peers and what to compare','Research public program data','Verify and note confidence','Recommend changes with evidence'],['Your program details','Peer list','Questions from leadership']],
+    ['ai','AI output evaluation','Rate AI responses for accuracy, helpfulness and safety against your rubric.','Scored outputs, error patterns and examples','5-20',20,4,[3,6,7],['AI evaluation','Rubric scoring','Judgment'],['Calibrate raters on your rubric','Score outputs with overlap','Analyze disagreement and error types','Deliver scores and pattern report'],['Rubric or quality bar','Outputs or access to the tool','Volume']],
+    ['ai','Prompt and workflow testing','Test prompts, agents or AI workflows on real tasks and document what fails.','A test log, failure cases and improved prompts','3-6',20,4,[2,3,7],['Prompting','Testing','Documentation'],['Write test cases from real tasks','Run and log every result','Diagnose misses and fix prompts','Re-run and deliver before and after'],['The prompts or workflow','Example tasks','What good output looks like']],
+    ['ai','Team AI adoption audit','Find where your team could use AI safely, and what to check when they do.','A use-case list with risks and a checklist','2-4',20,4,[1,5,6],['AI literacy','Process analysis','Risk thinking'],['Interview team members on tasks','List and score AI use cases','Pilot two use cases','Deliver ranked list and checklist'],['Team members to interview','Approved tools','Data rules']]
+  ];
+  var T = P.map(function (r, i) { return { i: i, cat: r[0], title: r[1], blurb: r[2], deliv: r[3], team: r[4], hours: r[5], weeks: r[6], skills: r[7], tags: r[8], plan: r[9], inputs: r[10] }; });
+  var state = { cat: 'all', q: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function chips() {
+    var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.cat === 'all') + '">All<span class="ct">' + T.length + '</span></button>';
+    CATS.forEach(function (c) {
+      var n = T.filter(function (t) { return t.cat === c.id; }).length;
+      html += '<button type="button" class="chip" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + esc(c.name) + '<span class="ct">' + n + '</span></button>';
+    });
+    $('chips').innerHTML = html;
+  }
+  function match(t) {
+    if (state.cat !== 'all' && t.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (t.title + ' ' + t.blurb + ' ' + t.deliv + ' ' + t.tags.join(' ')).toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; });
+  }
+  function card(t, k) {
+    return '<article class="card" style="animation-delay:' + (k * 0.05) + 's">' +
+      '<h3>' + esc(t.title) + '</h3>' +
+      '<p class="blurb">' + esc(t.blurb) + '</p>' +
+      '<p class="deliv"><span>You get</span>' + esc(t.deliv) + '</p>' +
+      '<div class="facts"><span><b>' + t.team + '</b> students</span><span><b>' + t.hours + '</b> hrs each</span><span><b>' + t.weeks + '</b> weeks</span></div>' +
+      '<div style="display:grid;gap:12px"><div class="tags">' + t.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('') + '</div>' +
+      '<div class="card-foot"><span class="tier">Skills scored: ' + t.skills.length + ' of 7</span><button type="button" class="btn ghost sm" data-open="' + t.i + '">View template</button></div></div>' +
+      '</article>';
+  }
+  function render() {
+    var out = '', shown = 0;
+    CATS.forEach(function (c) {
+      if (state.cat !== 'all' && state.cat !== c.id) return;
+      var list = T.filter(function (t) { return t.cat === c.id && match(t); });
+      if (!list.length && state.q) return;
+      shown += list.length;
+      out += '<section class="cat" id="cat-' + c.id + '"><div class="cat-head"><div style="display:grid;gap:6px"><h2>' + esc(c.name) + '</h2><p>' + esc(c.blurb) + '</p></div><span class="count">' + list.length + ' template' + (list.length === 1 ? '' : 's') + '</span></div>' +
+        '<div class="grid">' + list.map(card).join('') + '</div></section>';
+    });
+    if (!shown) out = '<div class="empty"><p style="font-size:18px;color:var(--text)">No templates match “' + esc(state.q) + '”.</p><p style="margin-top:8px">Try a broader word, or <a href="https://calendar.app.google/9bunhtmcgdNbGzwr8" target="_blank" rel="noopener noreferrer">talk through your project</a>.</p></div>';
+    $('catalog').innerHTML = out;
+  }
+
+  var lastFocus = null;
+  function openDrawer(i) {
+    var t = T[i], c = CATS.filter(function (x) { return x.id === t.cat; })[0];
+    lastFocus = document.activeElement;
+    $('drawer').innerHTML =
+      '<button type="button" class="close" id="d-close" aria-label="Close">×</button>' +
+      '<div style="display:grid;gap:10px"><p class="eyebrow">' + esc(c.name) + '</p><h2 id="d-title">' + esc(t.title) + '</h2><p class="lede" style="font-size:17px">' + esc(t.blurb) + '</p>' +
+      '<div class="facts"><span><b>' + t.team + '</b> students</span><span><b>' + t.hours + '</b> paid hrs each</span><span><b>' + t.weeks + '</b> weeks</span></div></div>' +
+      '<div><h4>You get</h4><p>' + esc(t.deliv) + ', plus an evidence record on every student.</p></div>' +
+      '<div><h4>How the sprint runs</h4><ol class="plan">' + t.plan.map(function (s, k) { return '<li><span>Week ' + (k + 1) + '</span>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
+      '<div><h4>What we need from you</h4><ul class="dlist">' + t.inputs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '<li>A kickoff, a weekly check-in and the final readout</li></ul></div>' +
+      '<div><h4>Badge skills scored on this project</h4><div class="skillrow">' + SKILLS.map(function (s, k) { return '<span class="skill' + (t.skills.indexOf(k + 1) > -1 ? ' on' : '') + '">' + (k + 1) + ' ' + esc(s) + '</span>'; }).join('') + '</div></div>' +
+      '<p class="guard">No client PII or regulated data. Students work in approved tools, and AI output is checked against the source before it reaches you.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn library-book" href="https://calendar.app.google/9bunhtmcgdNbGzwr8" target="_blank" rel="noopener noreferrer">Talk through this project</a></div>';
+    $('scrim').hidden = false; $('drawer').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('d-close').focus();
+  }
+  function closeDrawer() {
+    $('scrim').hidden = true; $('drawer').hidden = true; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat],[data-open]');
+    if (!b) return;
+    if (b.hasAttribute('data-cat')) { state.cat = b.getAttribute('data-cat'); chips(); render(); var top = document.getElementById('library').offsetTop; window.scrollTo({ top: top, behavior: 'smooth' }); }
+    else if (b.hasAttribute('data-open')) openDrawer(+b.getAttribute('data-open'));
+  });
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });
+  $('q').addEventListener('input', function () { state.q = this.value.trim(); render(); });
+  chips(); render();
+})();
+</script>
+</body>
+</html>

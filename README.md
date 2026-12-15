@@ -4,7 +4,7 @@ Work Simplr is a managed project service for teams that need product testing, da
 
 ## What this repository contains
 
-This repository contains an earlier Work Simplr Next.js and React application, including public pages, a student-facing area, an admin area, and project routes backed by Supabase. The public site and Project Library are deployed separately from this checked-in snapshot. This repository is not an exact mirror of the current deployment.
+This repository contains an earlier Work Simplr Next.js and React application, including public pages, a student-facing area, an admin area, and project routes backed by Supabase. The public site and Project Library are deployed separately from this checked-in snapshot. This repository is not an exact mirror of the current deployment. This review branch restores the deployed Project Library; see the [website sync plan](docs/website-sync.md) for the remaining work.
 
 - [Public site](https://worksimplr.vercel.app/)
 - [Project Library](https://worksimplr.vercel.app/project-library)

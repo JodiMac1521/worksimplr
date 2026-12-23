@@ -119,7 +119,7 @@ export default function RegisterPage() {
                 </div>
               ))}
               <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.25)', marginBottom: 24, lineHeight: 1.6 }}>
-                By signing up you agree to our <a href="/terms" style={{ color: '#E07B39' }}>Terms</a> and <a href="/privacy" style={{ color: '#E07B39' }}>Privacy Policy</a>.
+                By signing up you agree to our <a href="/terms" style={{ color: '#E07B39' }}>Terms</a> and <a href="/privacy-policy" style={{ color: '#E07B39' }}>Privacy Policy</a>.
               </p>
               <button type="submit" disabled={loading}
                 style={{ width: '100%', padding: '14px', background: loading ? 'rgba(224,123,57,0.5)' : '#E07B39', color: 'white', border: 'none', borderRadius: 999, fontSize: '1rem', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 20px rgba(224,123,57,0.35)' }}>

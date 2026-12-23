@@ -4,6 +4,18 @@ import Link from 'next/link';
 
 const SERIF = "'DM Serif Display', serif";
 
+const title = 'About Work Simplr | On-Demand Student Teams';
+const description = 'Meet the people behind Work Simplr and learn how we connect employers with student teams for project work.';
+const image = { url: '/og-work-simplr.png', width: 1200, height: 630, alt: 'Work Simplr: on-demand student teams' };
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: '/about' },
+  openGraph: { title, description, url: '/about', siteName: 'Work Simplr', type: 'website', images: [image] },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
+};
+
 export default function AboutPage() {
   return (
     <div style={{ fontFamily: 'DM Sans, sans-serif', background: 'linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%)', minHeight: '100vh', color: 'white' }}>

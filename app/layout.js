@@ -2,6 +2,7 @@ import './globals.css';
 import Script from 'next/script';
 
 export const metadata = {
+  metadataBase: new URL('https://worksimplr.com'),
   title: 'Work Simplr | AI-Powered Project Teams for Employers — Delivered in Weeks',
   description: 'Work Simplr matches your projects with AI-screened college talent and delivers results in 2–4 weeks. No hiring. No managing. Just outcomes. Start a sprint today.',
   themeColor: '#0A2342',

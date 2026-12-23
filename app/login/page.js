@@ -73,8 +73,8 @@ export default function LoginPage() {
         </p>
 
         <div style={{ marginTop: 'auto', paddingTop: 48, display: 'flex', justifyContent: 'center', gap: 24 }}>
-          {['Privacy', 'Terms', 'Help'].map(l => (
-            <a key={l} href={'/' + l.toLowerCase()} style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.25)', textDecoration: 'none' }}>{l}</a>
+          {[['Privacy', '/privacy-policy'], ['Terms', '/terms'], ['Help', '/help']].map(([l, href]) => (
+            <a key={l} href={href} style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.25)', textDecoration: 'none' }}>{l}</a>
           ))}
         </div>
       </div>

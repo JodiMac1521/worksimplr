@@ -269,3 +269,5 @@
 .ws-release-home .proof .example-media{width:min(100%,288px);min-width:0;margin-inline:auto}
 .ws-release-home .proof .example-media video{width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:9 / 16;object-fit:contain;border:2px solid #8199b3;border-radius:18px}
 .ws-release-home .proof .example-media .video-heading{width:100%}
+/* These sections sit outside main, so they miss its light heading color. */
+.ws-release-home > .example-proof h2{color:#f4f8ff}

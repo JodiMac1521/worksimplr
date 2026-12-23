@@ -19,6 +19,8 @@ const plans = [
       'Core platform access',
       'Basic reporting',
     ],
+    cta: 'Book 15 minutes',
+    href: 'https://calendar.app.google/9bunhtmcgdNbGzwr8',
   },
   {
     name: 'Growth',
@@ -35,6 +37,8 @@ const plans = [
       'Custom project support',
       'Outcomes tracking + analytics',
     ],
+    cta: 'Book 15 minutes',
+    href: 'https://calendar.app.google/9bunhtmcgdNbGzwr8',
   },
   {
     name: 'Enterprise',
@@ -128,7 +132,7 @@ export default function PricingPage() {
                 ))}
               </div>
 
-              {plan.href && <Link href={plan.href} style={{
+              {plan.href && <Link href={plan.href} {...(plan.href.startsWith('https:') && { target: '_blank', rel: 'noopener noreferrer' })} style={{
                 display: 'block', textAlign: 'center', padding: '13px 24px',
                 background: plan.highlight ? '#E07B39' : 'rgba(255,255,255,0.06)',
                 border: plan.highlight ? 'none' : '1px solid rgba(255,255,255,0.12)',

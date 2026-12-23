@@ -13,7 +13,6 @@ export default function StudentsPage() {
   const [school, setSchool] = useState('');
   const [major, setMajor] = useState('');
   const [year, setYear] = useState('');
-  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -25,13 +24,11 @@ export default function StudentsPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (password.length < 8) { setError('Password must be at least 8 characters'); return; }
     setLoading(true); setError('');
-    const { error: err } = await supabase.auth.signUp({
-      email, password,
-      options: { data: { full_name: fullName, role: 'student', school, major, year } }
+    const { error: err } = await supabase.from('student_applications').insert({
+      full_name: fullName.trim(), email: email.trim(), school: school.trim(), major: major.trim() || null, year,
     });
-    if (err) { setError(err.message); setLoading(false); return; }
+    if (err) { setError('Something went wrong and your application was not sent. Please try again, or email jodi@worksimplr.com.'); setLoading(false); return; }
     setStep(2); setLoading(false);
   }
 
@@ -39,9 +36,9 @@ export default function StudentsPage() {
     <div style={{ minHeight: '100vh', background: '#081A30', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'DM Sans, sans-serif' }}>
       <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: '56px 48px', maxWidth: 460, width: '100%', textAlign: 'center' }}>
         <div style={{ width: 72, height: 72, background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 24px' }}>🎓</div>
-        <h2 style={{ fontFamily: SERIF, fontSize: '1.8rem', fontWeight: 400, color: 'white', marginBottom: 12 }}>You're in!</h2>
+        <h2 style={{ fontFamily: SERIF, fontSize: '1.8rem', fontWeight: 400, color: 'white', marginBottom: 12 }}>Application received</h2>
         <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: 32, lineHeight: 1.7 }}>
-          Check your email at <strong style={{ color: 'rgba(255,255,255,0.8)' }}>{email}</strong> to confirm your Sprint-Tern™ account. We'll reach out when a sprint matches your skills.
+          Thanks for applying. We'll reach out at <strong style={{ color: 'rgba(255,255,255,0.8)' }}>{email}</strong> when a sprint matches your skills.
         </p>
         <Link href="/" style={{ display: 'block', padding: '14px', background: '#E07B39', color: 'white', borderRadius: 999, textDecoration: 'none', fontWeight: 600 }}>Back to homepage →</Link>
       </div>
@@ -130,12 +127,12 @@ export default function StudentsPage() {
           </section>
         </>
       ) : (
-        /* Sign-up form */
+        /* Application form */
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '80px 24px 40px' }}>
           <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: '48px', maxWidth: 500, width: '100%' }}>
             <div style={{ marginBottom: 32 }}>
               <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#22C55E', marginBottom: 12 }}>Sprint-Tern™ Application</div>
-              <h2 style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 400, color: 'white', marginBottom: 8 }}>Create your account</h2>
+              <h2 style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 400, color: 'white', marginBottom: 8 }}>Tell us about yourself</h2>
               <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.875rem' }}>Takes 3 minutes. We'll match you to a sprint within 48 hours.</p>
             </div>
 
@@ -154,10 +151,9 @@ export default function StudentsPage() {
                   ))}
                 </select>
               </div>
-              <input style={inputStyle} type="password" placeholder="Create a password (8+ chars)" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} />
 
               <button type="submit" disabled={loading} style={{ padding: '14px', background: loading ? 'rgba(224,123,57,0.5)' : '#E07B39', border: 'none', borderRadius: 999, color: 'white', fontWeight: 700, fontSize: '0.95rem', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'inherit', marginTop: 8 }}>
-                {loading ? 'Creating account...' : 'Apply as Sprint-Tern™ →'}
+                {loading ? 'Sending application...' : 'Apply as Sprint-Tern™ →'}
               </button>
             </form>
           </div>

@@ -19,7 +19,7 @@ export default function Terms() {
       title: 'Introduction',
       content: (
         <>
-          <p>Welcome to <strong>worksimplr.net</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;). These <strong>Terms of Use</strong> govern your use of the Platform as a <strong>student freelancer</strong>. By registering, accessing, or using any part of the Platform, you agree to comply with these terms, including our <a href="/privacy-policy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> and any applicable guidelines.</p>
+          <p>Welcome to <strong>worksimplr.com</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;). These <strong>Terms of Use</strong> govern your use of the Platform as a <strong>student freelancer</strong>. By registering, accessing, or using any part of the Platform, you agree to comply with these terms, including our <a href="/privacy-policy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> and any applicable guidelines.</p>
           <p>If you do not agree, do not use the Platform.</p>
         </>
       ),
@@ -46,7 +46,7 @@ export default function Terms() {
         <>
           <p>You understand and agree:</p>
           <ul>
-            <li>You are an <strong>independent contractor</strong>, not an employee of worksimplr.net or its clients.</li>
+            <li>You are an <strong>independent contractor</strong>, not an employee of worksimplr.com or its clients.</li>
             <li>You are solely responsible for determining your working hours, tools, and deliverables.</li>
             <li>You are not entitled to benefits such as insurance, tax withholding, or employment protections.</li>
             <li>You are responsible for complying with local tax laws.</li>
@@ -106,7 +106,7 @@ export default function Terms() {
           <li>Clients retain full rights to deliverables upon final payment.</li>
           <li>You may showcase non-confidential portions of completed work in a portfolio, unless the client requests otherwise.</li>
           <li>You may not reuse, resell, or republish client work without permission.</li>
-          <li>worksimplr.net may retain anonymized data for quality assurance, marketing, or platform improvement.</li>
+          <li>worksimplr.com may retain anonymized data for quality assurance, marketing, or platform improvement.</li>
         </ul>
       ),
     },
@@ -148,7 +148,7 @@ export default function Terms() {
       title: 'Limitation of Liability',
       content: (
         <>
-          <p>worksimplr.net provides the Platform &quot;as-is&quot; without warranties of any kind. We are not liable for:</p>
+          <p>worksimplr.com provides the Platform &quot;as-is&quot; without warranties of any kind. We are not liable for:</p>
           <ul>
             <li>Loss of income or business,</li>
             <li>Platform downtime or technical issues,</li>
@@ -164,7 +164,7 @@ export default function Terms() {
       title: 'Indemnification',
       content: (
         <>
-          <p>You agree to indemnify and hold harmless worksimplr.net, its officers, employees, and partners from any claims or losses resulting from:</p>
+          <p>You agree to indemnify and hold harmless worksimplr.com, its officers, employees, and partners from any claims or losses resulting from:</p>
           <ul>
             <li>Your breach of this Agreement,</li>
             <li>Your use of the Platform, or</li>

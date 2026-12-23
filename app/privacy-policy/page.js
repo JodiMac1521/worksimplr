@@ -188,7 +188,7 @@ export default function PrivacyPolicy() {
           <div style={{ marginBottom:48 }}>
             <h2 style={{ fontFamily:SERIF,fontSize:'1.3rem',color:'white',fontWeight:400,lineHeight:1.3,marginBottom:16 }}>Introduction</h2>
             <div style={{ fontSize:'0.9rem',color:'rgba(255,255,255,0.55)',lineHeight:1.8 }} className="tos-content">
-              <p>This document (our "Privacy Policy") describes UPSKLS policies and procedures on the collection, use and disclosure of your information when you use the UPSKLS site, accessible from http://upskls.com/ (the "Site"), and our related services (the "Services").</p>
+              <p>This document (our "Privacy Policy") describes UPSKLS policies and procedures on the collection, use and disclosure of your information when you use the UPSKLS site, accessible from http://worksimplr.com/ (the "Site"), and our related services (the "Services").</p>
               <p>Please read this Privacy Policy carefully to understand our policies and practices regarding your information and how it is used. If you do not agree with this Privacy Policy, do not use the Services. By accessing or using the Services, you agree to this Privacy Policy.</p>
               <p>We may revise this Privacy Policy from time to time. The changes will not be retroactive, and the most current version of this Privacy Policy, which will always be located on the Site, will govern our relationship with you. We will try to notify you of material revisions; for example, via a service notification posted to the Site or an email to the email associated with your account.</p>
             </div>

@@ -15,7 +15,7 @@ export default function JobsPage() {
   useEffect(() => {
     async function load() {
       setLoading(true);
-      let q = supabase.from('jobs').select('*, profiles(full_name, employer_profiles(company_name))').eq('status', 'active').order('created_at', { ascending: false });
+      let q = supabase.from('jobs').select('*').eq('status', 'active').order('created_at', { ascending: false });
       if (sector !== 'All') q = q.eq('sector', sector);
       if (search) q = q.ilike('title', `%${search}%`);
       const { data } = await q;
@@ -81,7 +81,7 @@ export default function JobsPage() {
                 </div>
                 <p style={{ fontSize: '0.85rem', color: '#6B7BA4', marginBottom: 20, lineHeight: 1.6 }}>{job.description?.substring(0, 100)}...</p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 16, borderTop: '1px solid #F4F6FB' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#6B7BA4' }}>{job.profiles?.employer_profiles?.[0]?.company_name || 'Employer'}</span>
+                  <span style={{ fontSize: '0.8rem', color: '#6B7BA4' }}>Employer</span>
                 </div>
               </div>
             ))}

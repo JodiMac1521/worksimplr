@@ -49,7 +49,6 @@ export default function WorkerDashboard() {
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
           <Link href="/" style={{ textDecoration: 'none', fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.2rem', color: '#1455C4' }}>Work<span style={{ color: '#09112A' }}>Simplr</span></Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <Link href="/jobs" style={{ color: '#6B7BA4', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Browse jobs</Link>
             <div style={{ width: 36, height: 36, background: '#1455C4', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '0.85rem' }}>
               {profile?.full_name?.[0] || 'W'}
             </div>
@@ -104,7 +103,6 @@ export default function WorkerDashboard() {
                 <div style={{ textAlign: 'center', padding: '24px 0' }}>
                   <div style={{ fontSize: '2rem', marginBottom: 8 }}>🔍</div>
                   <p style={{ color: '#6B7BA4', fontSize: '0.875rem' }}>No applications yet</p>
-                  <Link href="/jobs" style={{ color: '#1455C4', fontSize: '0.875rem', fontWeight: 500 }}>Browse jobs →</Link>
                 </div>
               ) : applications.slice(0, 4).map(app => (
                 <div key={app.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #F4F6FB' }}>
@@ -148,7 +146,6 @@ export default function WorkerDashboard() {
                 <div style={{ fontSize: '3rem', marginBottom: 12 }}>📋</div>
                 <h4 style={{ fontFamily: 'Syne, sans-serif', color: '#09112A', marginBottom: 8 }}>No applications yet</h4>
                 <p style={{ color: '#6B7BA4', marginBottom: 20, fontSize: '0.875rem' }}>Start applying to jobs to track them here</p>
-                <Link href="/jobs" style={{ padding: '12px 28px', background: '#1455C4', color: 'white', borderRadius: 999, textDecoration: 'none', fontWeight: 500, fontSize: '0.9rem' }}>Browse jobs →</Link>
               </div>
             ) : applications.map(app => (
               <div key={app.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #F4F6FB' }}>
@@ -204,7 +201,6 @@ export default function WorkerDashboard() {
                 <div style={{ fontSize: '3rem', marginBottom: 12 }}>🔖</div>
                 <h4 style={{ fontFamily: 'Syne, sans-serif', color: '#09112A', marginBottom: 8 }}>No saved jobs</h4>
                 <p style={{ color: '#6B7BA4', marginBottom: 20, fontSize: '0.875rem' }}>Save jobs you're interested in to find them quickly</p>
-                <Link href="/jobs" style={{ padding: '12px 28px', background: '#1455C4', color: 'white', borderRadius: 999, textDecoration: 'none', fontWeight: 500, fontSize: '0.9rem' }}>Browse jobs →</Link>
               </div>
             ) : savedJobs.map(s => (
               <div key={s.id} style={cardStyle}>

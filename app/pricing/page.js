@@ -65,6 +65,18 @@ const faqs = [
   { q: 'Is there a setup fee?', a: 'No setup fees. You pay per sprint. Enterprise contracts are quoted annually with volume discounts.' },
 ];
 
+const title = 'SprintWork Pricing | Work Simplr';
+const description = 'Compare Starter, Growth, and Enterprise SprintWork plans for getting scoped projects done with student teams.';
+const image = { url: '/og-work-simplr.png', width: 1200, height: 630, alt: 'Work Simplr: on-demand student teams' };
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: '/pricing' },
+  openGraph: { title, description, url: '/pricing', siteName: 'Work Simplr', type: 'website', images: [image] },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
+};
+
 export default function PricingPage() {
   return (
     <div style={{ fontFamily: 'DM Sans, sans-serif', background: 'linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%)', minHeight: '100vh', color: 'white' }}>

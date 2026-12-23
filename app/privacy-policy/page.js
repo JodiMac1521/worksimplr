@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: '/privacy-policy' },
   title: 'Privacy Policy \u2014 Work Simplr',
   description: 'UPSKLS Privacy Policy for Work Simplr platform.',
 };

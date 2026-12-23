@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service — Work Simplr',
   description: 'UPSKLS dba Work Simplr Terms of Use & Student Freelancer Agreement.',
 };
@@ -16,7 +17,7 @@ export default function Terms() {
       title: 'Introduction',
       content: (
         <>
-          <p>Welcome to <strong>worksimplr.net</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;). These <strong>Terms of Use</strong> govern your use of the Platform as a <strong>student freelancer</strong>. By registering, accessing, or using any part of the Platform, you agree to comply with these terms, including our <a href="/privacy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> and any applicable guidelines.</p>
+          <p>Welcome to <strong>worksimplr.net</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;). These <strong>Terms of Use</strong> govern your use of the Platform as a <strong>student freelancer</strong>. By registering, accessing, or using any part of the Platform, you agree to comply with these terms, including our <a href="/privacy-policy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> and any applicable guidelines.</p>
           <p>If you do not agree, do not use the Platform.</p>
         </>
       ),
@@ -119,7 +120,7 @@ export default function Terms() {
             <li>You may request access, deletion, or correction of your data.</li>
             <li>You must protect any data accessed through your use of the Platform.</li>
           </ul>
-          <p>See our full <a href="/privacy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> for more.</p>
+          <p>See our full <a href="/privacy-policy" style={{ color: ORANGE_LIGHT, textDecoration: 'underline' }}>Privacy Policy</a> for more.</p>
         </>
       ),
     },

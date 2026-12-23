@@ -1,3 +1,5 @@
+export const metadata = { alternates: { canonical: '/case-studies' } };
+
 export default function CaseStudies() {
   const SERIF = "'DM Serif Display', serif";
   const ORANGE = '#E07B39';

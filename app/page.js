@@ -4,6 +4,8 @@ import AnimatedSteps from './components/AnimatedSteps';
 import ScrollReveal from './components/ScrollReveal';
 import AnimatedHowItWorks from './components/AnimatedHowItWorks';
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default function Home() {
   const SERIF = "'DM Serif Display', serif"
   return (

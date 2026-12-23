@@ -1,3 +1,5 @@
+import SiteHeader from '../marketing/SiteHeader';
+import SiteFooter from '../marketing/SiteFooter';
 export const metadata = {
   title: 'Terms of Service — Work Simplr',
   description: 'UPSKLS dba Work Simplr Terms of Use & Student Freelancer Agreement.',
@@ -203,8 +205,8 @@ export default function Terms() {
       content: (
         <>
           <p>If you have any questions about this Agreement or your rights, please reach out:</p>
-          <p><strong>Email:</strong> <a href="mailto:support@worksimplr.net" style={{ color: ORANGE_LIGHT }}>support@worksimplr.net</a></p>
-          <p><strong>Website:</strong> <a href="https://worksimplr.net" style={{ color: ORANGE_LIGHT }}>https://worksimplr.net</a></p>
+          <p><strong>Email:</strong> <a href="mailto:jodi@worksimplr.com" style={{ color: ORANGE_LIGHT }}>jodi@worksimplr.com</a></p>
+          <p><strong>Website:</strong> <a href="https://worksimplr.com" style={{ color: ORANGE_LIGHT }}>https://worksimplr.com</a></p>
           <p><strong>Address:</strong> UPSKLS dba Work Simplr, Inc. — 2318 Fairway Wood Circle, Castle Rock, CO 80109</p>
         </>
       ),
@@ -214,23 +216,7 @@ export default function Terms() {
   return (
     <>
       {/* NAV */}
-      <nav style={{ position:'fixed',top:0,left:0,right:0,zIndex:100,background:'rgba(10,35,66,0.95)',backdropFilter:'blur(14px)',borderBottom:'1px solid rgba(224,123,57,0.2)',height:60,display:'flex',alignItems:'center' }}>
-        <div style={{ maxWidth:1080,margin:'0 auto',padding:'0 24px',display:'flex',alignItems:'center',justifyContent:'space-between',width:'100%' }}>
-          <a href="/" style={{ textDecoration:'none',display:'flex',alignItems:'center' }}>
-            <img src="/logo.png" alt="Work Simplr" style={{ height:52,width:'auto',display:'block' }} />
-          </a>
-          <div className="nav-desktop-links" style={{ display:'flex',gap:28,alignItems:'center' }}>
-            {[['/#solution','Platform'],['/#how','Process'],['/pricing','Pricing'],['/about','About'],['/case-studies','Case Studies']].map(([h,l]) => (
-              <a key={h} href={h} style={{ fontSize:'0.88rem',fontWeight:500,color:'rgba(255,255,255,0.55)',textDecoration:'none' }}>{l}</a>
-            ))}
-          </div>
-          <div className="nav-desktop-cta" style={{ display:'flex',gap:10 }}>
-            <a href="/login" style={{ padding:'8px 20px',border:'1px solid rgba(255,255,255,0.2)',borderRadius:999,fontSize:'0.875rem',color:'rgba(255,255,255,0.7)',textDecoration:'none' }}>Log in</a>
-            <a href="/register?role=employer" style={{ padding:'8px 20px',background:ORANGE,borderRadius:999,fontSize:'0.875rem',color:'white',textDecoration:'none',fontWeight:600 }}>Start a Sprint</a>
-          </div>
-          <a className="mobile-menu-btn" href="/register?role=employer" style={{ padding:'8px 20px',background:ORANGE,borderRadius:999,fontSize:'0.82rem',fontWeight:600,color:'white',textDecoration:'none' }}>Start a Sprint</a>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* HERO */}
       <section style={{ paddingTop:120,paddingBottom:60,background:`linear-gradient(160deg,${NAVY_DARK} 0%,${NAVY} 60%,#0D2B50 100%)`,position:'relative',overflow:'hidden' }}>
@@ -265,39 +251,7 @@ export default function Terms() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background:'#050F1C',borderTop:'1px solid rgba(255,255,255,0.06)',padding:'48px 24px 32px' }}>
-        <div style={{ maxWidth:1080,margin:'0 auto' }}>
-          <div className="cs-footer-grid" style={{ marginBottom:40 }}>
-            <div>
-              <div style={{ fontFamily:SERIF,fontSize:'1.2rem',color:'white',marginBottom:10 }}>Work<span style={{ color:ORANGE }}>Simplr</span></div>
-              <p style={{ fontSize:'0.83rem',color:'rgba(255,255,255,0.35)',lineHeight:1.65,maxWidth:220 }}>AI-powered execution platform. We turn undefined work into delivered outcomes.</p>
-            </div>
-            {[
-              { title:'Platform',links:[['/#solution','SprintWork\u2122'],['/case-studies','Case Studies'],['/#how','How It Works'],['/register','Start a Sprint']] },
-              { title:'Company',links:[['/about','About'],['/case-studies','Case Studies'],['/contact','Contact']] },
-              { title:'Legal',links:[['/privacy-policy','Privacy Policy'],['/terms','Terms']] },
-            ].map(col => (
-              <div key={col.title}>
-                <div style={{ fontSize:'0.72rem',fontWeight:700,letterSpacing:'1.5px',textTransform:'uppercase',color:'rgba(255,255,255,0.5)',marginBottom:16 }}>{col.title}</div>
-                <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
-                  {col.links.map(([href,label]) => (
-                    <a key={label} href={href} style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.35)',textDecoration:'none' }}>{label}</a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div style={{ borderTop:'1px solid rgba(255,255,255,0.06)',paddingTop:24,display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:'0.78rem',color:'rgba(255,255,255,0.25)' }}>
-            <span>&copy; {new Date().getFullYear()} Work Simplr. All rights reserved.</span>
-            <div style={{ display:'flex',gap:20 }}>
-              <a href="https://www.linkedin.com/company/68873365/" style={{ color:'inherit',textDecoration:'none' }}>LinkedIn</a>
-              <a href="https://www.facebook.com/worksimplrUS/" style={{ color:'inherit',textDecoration:'none' }}>Facebook</a>
-              <a href="https://www.instagram.com/worksimplr/" style={{ color:'inherit',textDecoration:'none' }}>Instagram</a>
-              <a href="https://x.com/worksimplr" style={{ color:'inherit',textDecoration:'none' }}>X</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <style>{`
         .tos-content p { margin-bottom: 12px; }

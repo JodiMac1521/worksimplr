@@ -1,4 +1,5 @@
 'use client';
+import SiteFooter from '../marketing/SiteFooter';
 import { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import Link from 'next/link';
@@ -171,9 +172,7 @@ export default function StudentsPage() {
         </div>
       )}
 
-      <footer style={{ borderTop: '1px solid rgba(255,255,255,0.06)', padding: '24px', textAlign: 'center', fontSize: '0.8rem', color: 'rgba(255,255,255,0.25)' }}>
-        © {new Date().getFullYear()} Work Simplr · <Link href="/about" style={{ color: 'inherit', textDecoration: 'none' }}>About</Link> · <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>For Employers</Link>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

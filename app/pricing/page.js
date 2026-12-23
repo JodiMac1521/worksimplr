@@ -1,3 +1,5 @@
+import SiteFooter from '../marketing/SiteFooter';
+import SiteHeader from '../marketing/SiteHeader';
 import Link from 'next/link';
 
 const SERIF = "'DM Serif Display', serif";
@@ -53,7 +55,7 @@ const plans = [
       'Dedicated onboarding + support',
     ],
     cta: 'Contact Sales',
-    href: 'mailto:hello@worksimplr.com',
+    href: 'mailto:jodi@worksimplr.com',
   },
 ];
 const faqs = [
@@ -70,51 +72,7 @@ export default function PricingPage() {
     <div style={{ fontFamily: 'DM Sans, sans-serif', background: 'linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%)', minHeight: '100vh', color: 'white' }}>
 
       {/* Nav */}
-      <nav style={{ position:'fixed',top:0,left:0,right:0,zIndex:100,background:'rgba(10,35,66,0.95)',backdropFilter:'blur(14px)',borderBottom:'1px solid rgba(224,123,57,0.2)',height:60,display:'flex',alignItems:'center' }}>
-        <div style={{ maxWidth:1080,margin:'0 auto',padding:'0 24px',display:'flex',alignItems:'center',justifyContent:'space-between',width:'100%' }}>
-          <Link href="/" style={{ textDecoration:'none',display:'flex',alignItems:'center' }}>
-            <img src="/logo.png" alt="Work Simplr" style={{ height:52,width:'auto',display:'block' }} />
-          </Link>
-          <div className="nav-desktop-links" style={{ display:'flex',gap:28,alignItems:'center' }}>
-            {[['/#solution','Platform'],['/#how','Process'],['/pricing','Pricing'],['/about','About']].map(([h,l]) => (
-              <Link key={h} href={h} style={{ fontSize:'0.88rem',fontWeight:500,color:l==='Pricing'?'#E07B39':'rgba(255,255,255,0.55)',textDecoration:'none' }}>{l}</Link>
-            ))}
-            {/* Case Studies dropdown */}
-            <div style={{ position:'relative' }} className="cs-dropdown">
-              <Link href="/case-studies" style={{ fontSize:'0.88rem',fontWeight:500,color:'rgba(255,255,255,0.55)',textDecoration:'none',display:'flex',alignItems:'center',gap:4 }}>
-                Case Studies
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 3.5l3 3 3-3"/></svg>
-              </Link>
-              <div className="cs-dropdown-menu" style={{ position:'absolute',top:'100%',left:'50%',transform:'translateX(-50%)',paddingTop:8,opacity:0,visibility:'hidden',transition:'all 0.2s',pointerEvents:'none' }}>
-                <div style={{ background:'rgba(10,35,66,0.98)',border:'1px solid rgba(224,123,57,0.15)',borderRadius:12,padding:8,minWidth:260,boxShadow:'0 20px 40px rgba(0,0,0,0.4)',backdropFilter:'blur(16px)' }}>
-                  {[
-                    { href:'/case-studies#product-testing', label:'Product Testing', sub:'Alpha/beta with real users',
-                      icon: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="1" width="8" height="16" rx="2" stroke="#E07B39" strokeWidth="1.5"/><circle cx="9" cy="12" r="1.5" fill="#E07B39"/><line x1="7" y1="5" x2="11" y2="5" stroke="#E07B39" strokeWidth="1" opacity="0.5"/><line x1="7" y1="7" x2="11" y2="7" stroke="#E07B39" strokeWidth="1" opacity="0.3"/></svg> },
-                    { href:'/case-studies#data-collection', label:'Data & Research', sub:'Large-scale research sprints',
-                      icon: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="10" width="3" height="6" rx="1" fill="#E07B39" opacity="0.4"/><rect x="7.5" y="6" width="3" height="10" rx="1" fill="#E07B39" opacity="0.6"/><rect x="13" y="2" width="3" height="14" rx="1" fill="#E07B39"/></svg> },
-                    { href:'/case-studies#campus-marketing', label:'Campus Marketing', sub:'Peer-to-peer outreach',
-                      icon: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 14 L9 4 L16 14" stroke="#E07B39" strokeWidth="1.5" fill="none"/><circle cx="9" cy="2" r="1.5" fill="#E07B39"/><line x1="5" y1="14" x2="13" y2="14" stroke="#E07B39" strokeWidth="1.5"/></svg> },
-                    { href:'/case-studies#specialized-research', label:'Specialized Research', sub:'Niche experts & influencers',
-                      icon: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="5" stroke="#E07B39" strokeWidth="1.5"/><line x1="12" y1="12" x2="16" y2="16" stroke="#E07B39" strokeWidth="1.5" strokeLinecap="round"/></svg> },
-                    { href:'/case-studies#tech-development', label:'Tech Development', sub:'AI & software prototypes',
-                      icon: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="5,5 2,9 5,13" stroke="#E07B39" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/><polyline points="13,5 16,9 13,13" stroke="#E07B39" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/><line x1="10" y1="3" x2="8" y2="15" stroke="#E07B39" strokeWidth="1.5" strokeLinecap="round" opacity="0.6"/></svg> },
-                  ].map(item => (
-                    <Link key={item.label} href={item.href} className="cs-dropdown-item" style={{ display:'flex',alignItems:'center',gap:12,padding:'10px 12px',borderRadius:8,textDecoration:'none',color:'rgba(255,255,255,0.55)',transition:'all 0.15s',fontSize:'0.82rem' }}>
-                      <div style={{ width:32,height:32,borderRadius:6,background:'rgba(224,123,57,0.08)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}>{item.icon}</div>
-                      <div><div style={{ fontWeight:600,color:'white',fontSize:'0.84rem' }}>{item.label}</div><div style={{ fontSize:'0.72rem',opacity:0.5 }}>{item.sub}</div></div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="nav-desktop-cta" style={{ display:'flex',gap:10 }}>
-            <Link href="/login" style={{ padding:'8px 20px',border:'1px solid rgba(255,255,255,0.2)',borderRadius:999,fontSize:'0.875rem',color:'rgba(255,255,255,0.7)',textDecoration:'none' }}>Log in</Link>
-            <Link href="/register?role=employer" style={{ padding:'8px 20px',background:'#E07B39',borderRadius:999,fontSize:'0.875rem',color:'white',textDecoration:'none',fontWeight:600 }}>Start a Sprint</Link>
-          </div>
-          <Link className="mobile-menu-btn" href="/register?role=employer" style={{ padding:'8px 20px',background:'#E07B39',borderRadius:999,fontSize:'0.82rem',fontWeight:600,color:'white',textDecoration:'none' }}>Start a Sprint</Link>
-        </div>
-      </nav>
+      <SiteHeader />
 
       {/* Hero */}
       <section style={{ paddingTop: 120, paddingBottom: 72, textAlign: 'center', maxWidth: 700, margin: '0 auto', padding: '120px 24px 64px' }}>
@@ -232,49 +190,11 @@ export default function PricingPage() {
         <p style={{ color: 'rgba(255,255,255,0.45)', marginBottom: 32, fontSize: '0.95rem' }}>Set up takes 10 minutes. First deliverable in 28 days.</p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/register?role=employer" style={{ padding: '14px 40px', background: '#E07B39', borderRadius: 999, color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem', boxShadow: '0 8px 24px rgba(224,123,57,0.4)' }}>Start a Sprint →</Link>
-          <a href="mailto:hello@worksimplr.com" style={{ padding: '14px 32px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999, color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '0.95rem' }}>Talk to sales</a>
+          <a href="mailto:jodi@worksimplr.com" style={{ padding: '14px 32px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999, color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '0.95rem' }}>Talk to sales</a>
         </div>
       </section>
 
-      <footer style={{ borderTop:'1px solid rgba(255,255,255,0.06)',padding:'48px 24px 28px' }}>
-        <div style={{ maxWidth:1080,margin:'0 auto' }}>
-          <div className="cs-footer-grid" style={{ marginBottom:40 }}>
-            <div>
-              <div style={{ fontFamily:"'DM Serif Display', serif",fontSize:'1.15rem',color:'white',marginBottom:10 }}>Work Simplr</div>
-              <p style={{ fontSize:'0.82rem',color:'rgba(255,255,255,0.4)',lineHeight:1.65,maxWidth:240 }}>Structured work, executed in weeks — not months.</p>
-            </div>
-            <div>
-              <div style={{ fontSize:'0.72rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'rgba(255,255,255,0.5)',marginBottom:16 }}>Platform</div>
-              <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
-                <Link href="/#solution" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>How It Works</Link>
-                <Link href="/case-studies" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Case Studies</Link>
-                <Link href="/pricing" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Pricing</Link>
-              </div>
-            </div>
-            <div>
-              <div style={{ fontSize:'0.72rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'rgba(255,255,255,0.5)',marginBottom:16 }}>Company</div>
-              <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
-                <Link href="/about" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>About</Link>
-                <Link href="/students" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>For Students</Link>
-                <Link href="/terms" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Terms of Service</Link>
-                <Link href="/privacy-policy" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Privacy Policy</Link>
-              </div>
-            </div>
-            <div>
-              <div style={{ fontSize:'0.72rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'rgba(255,255,255,0.5)',marginBottom:16 }}>Connect</div>
-              <div style={{ display:'flex',flexDirection:'column',gap:10 }}>
-                <a href="https://www.linkedin.com/company/worksimplr/" target="_blank" rel="noopener noreferrer" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>LinkedIn</a>
-                <a href="https://www.facebook.com/profile.php?id=61575702498652" target="_blank" rel="noopener noreferrer" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Facebook</a>
-                <a href="https://www.instagram.com/worksimplr/" target="_blank" rel="noopener noreferrer" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>Instagram</a>
-                <a href="https://x.com/worksimplr" target="_blank" rel="noopener noreferrer" style={{ fontSize:'0.84rem',color:'rgba(255,255,255,0.4)',textDecoration:'none' }}>X</a>
-              </div>
-            </div>
-          </div>
-          <div style={{ borderTop:'1px solid rgba(255,255,255,0.06)',paddingTop:20,textAlign:'center',fontSize:'0.78rem',color:'rgba(255,255,255,0.25)' }}>
-            © {new Date().getFullYear()} Work Simplr. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

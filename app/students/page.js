@@ -56,10 +56,6 @@ export default function StudentsPage() {
         <Link href="/" style={{ textDecoration: 'none' }}>
           <img src="/logo.png" alt="Work Simplr" style={{ height: 40, width: 'auto' }} />
         </Link>
-        <div style={{ display: 'flex', gap: 12 }}>
-          <Link href="/login" style={{ padding: '8px 18px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999, color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.875rem' }}>Log in</Link>
-          <Link href="/register?role=employer" style={{ padding: '8px 20px', background: '#E07B39', borderRadius: 999, color: 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>Hire a Sprint team</Link>
-        </div>
       </nav>
 
       {step === 0 ? (
@@ -164,10 +160,6 @@ export default function StudentsPage() {
                 {loading ? 'Creating account...' : 'Apply as Sprint-Tern™ →'}
               </button>
             </form>
-
-            <p style={{ marginTop: 20, fontSize: '0.82rem', color: 'rgba(255,255,255,0.3)', textAlign: 'center' }}>
-              Already have an account? <Link href="/login" style={{ color: '#E07B39', textDecoration: 'none' }}>Log in</Link>
-            </p>
           </div>
         </div>
       )}

@@ -19,8 +19,6 @@ const plans = [
       'Core platform access',
       'Basic reporting',
     ],
-    cta: 'Start a Sprint',
-    href: '/register?role=employer',
   },
   {
     name: 'Growth',
@@ -37,8 +35,6 @@ const plans = [
       'Custom project support',
       'Outcomes tracking + analytics',
     ],
-    cta: 'Start a Sprint',
-    href: '/register?role=employer',
   },
   {
     name: 'Enterprise',
@@ -132,14 +128,14 @@ export default function PricingPage() {
                 ))}
               </div>
 
-              <Link href={plan.href} style={{
+              {plan.href && <Link href={plan.href} style={{
                 display: 'block', textAlign: 'center', padding: '13px 24px',
                 background: plan.highlight ? '#E07B39' : 'rgba(255,255,255,0.06)',
                 border: plan.highlight ? 'none' : '1px solid rgba(255,255,255,0.12)',
                 borderRadius: 999, color: 'white', textDecoration: 'none',
                 fontWeight: 600, fontSize: '0.95rem',
                 boxShadow: plan.highlight ? '0 8px 24px rgba(224,123,57,0.35)' : 'none',
-              }}>{plan.cta} →</Link>
+              }}>{plan.cta} →</Link>}
             </div>
           ))}
         </div>
@@ -201,7 +197,6 @@ export default function PricingPage() {
         <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.4rem)', fontWeight: 400, marginBottom: 12 }}>Ready to run your first sprint?</h2>
         <p style={{ color: 'rgba(255,255,255,0.45)', marginBottom: 32, fontSize: '0.95rem' }}>Set up takes 10 minutes. First deliverable in 28 days.</p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/register?role=employer" style={{ padding: '14px 40px', background: '#E07B39', borderRadius: 999, color: 'white', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem', boxShadow: '0 8px 24px rgba(224,123,57,0.4)' }}>Start a Sprint →</Link>
           <a href="mailto:jodi@worksimplr.com" style={{ padding: '14px 32px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999, color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '0.95rem' }}>Talk to sales</a>
         </div>
       </section>

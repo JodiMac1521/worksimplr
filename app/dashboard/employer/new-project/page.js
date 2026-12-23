@@ -103,7 +103,7 @@ export default function NewProjectIntake() {
   useEffect(() => {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { window.location.href = '/login'; return; }
+      if (!user) { window.location.href = '/'; return; }
       setUser(user);
       const { data: prof } = await supabase.from('profiles').select('*, employer_profiles(*)').eq('id', user.id).single();
       if (prof?.role !== 'employer') { window.location.href = '/dashboard/worker'; return; }

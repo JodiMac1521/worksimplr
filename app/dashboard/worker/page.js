@@ -15,7 +15,7 @@ export default function WorkerDashboard() {
   useEffect(() => {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { window.location.href = '/login'; return; }
+      if (!user) { window.location.href = '/'; return; }
       setUser(user);
       const [{ data: prof }, { data: apps }, { data: engs }, { data: saved }] = await Promise.all([
         supabase.from('profiles').select('*, worker_profiles(*)').eq('id', user.id).single(),
@@ -211,7 +211,6 @@ export default function WorkerDashboard() {
                 <div style={{ fontWeight: 600, color: '#09112A', marginBottom: 6 }}>{s.jobs?.title}</div>
                 <div style={{ fontSize: '0.85rem', color: '#6B7BA4', marginBottom: 12 }}>📍 {s.jobs?.location}</div>
                 <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.2rem', fontWeight: 700, color: '#1455C4', marginBottom: 16 }}>£{s.jobs?.rate_amount}/{s.jobs?.rate_type}</div>
-                <Link href="/register?type=worker" style={{ display: 'block', textAlign: 'center', padding: '10px', background: '#EEF3FF', color: '#1455C4', borderRadius: 999, textDecoration: 'none', fontSize: '0.875rem', fontWeight: 500 }}>Apply now →</Link>
               </div>
             ))}
           </div>

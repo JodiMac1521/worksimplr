@@ -33,10 +33,6 @@ export default function JobsPage() {
       <nav style={{ background: 'white', borderBottom: '1px solid #E2E8F0', position: 'sticky', top: 0, zIndex: 50 }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
           <Link href="/" style={{ textDecoration: 'none', fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: '1.2rem', color: '#1455C4' }}>Work<span style={{ color: '#09112A' }}>Simplr</span></Link>
-          <div style={{ display: 'flex', gap: 12 }}>
-            <Link href="/login" style={{ padding: '8px 20px', border: '1.5px solid #E2E8F0', borderRadius: 999, textDecoration: 'none', color: '#09112A', fontSize: '0.9rem', fontWeight: 500 }}>Log in</Link>
-            <Link href="/register" style={{ padding: '8px 20px', background: '#1455C4', borderRadius: 999, textDecoration: 'none', color: 'white', fontSize: '0.9rem', fontWeight: 500 }}>Get started</Link>
-          </div>
         </div>
       </nav>
 
@@ -86,7 +82,6 @@ export default function JobsPage() {
                 <p style={{ fontSize: '0.85rem', color: '#6B7BA4', marginBottom: 20, lineHeight: 1.6 }}>{job.description?.substring(0, 100)}...</p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 16, borderTop: '1px solid #F4F6FB' }}>
                   <span style={{ fontSize: '0.8rem', color: '#6B7BA4' }}>{job.profiles?.employer_profiles?.[0]?.company_name || 'Employer'}</span>
-                  <Link href={`/register?type=worker`} style={{ padding: '8px 20px', background: '#1455C4', color: 'white', borderRadius: 999, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 500 }}>Apply →</Link>
                 </div>
               </div>
             ))}

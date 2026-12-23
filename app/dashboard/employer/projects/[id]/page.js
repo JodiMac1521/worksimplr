@@ -35,7 +35,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { window.location.href = '/login'; return; }
+      if (!user) { window.location.href = '/'; return; }
       const { data: proj } = await supabase.from('projects').select('*').eq('id', params.id).eq('employer_id', user.id).single();
       if (!proj) { window.location.href = '/dashboard/employer'; return; }
       setProject(proj);

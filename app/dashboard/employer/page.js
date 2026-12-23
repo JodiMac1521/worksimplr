@@ -47,7 +47,7 @@ export default function EmployerDashboard() {
   useEffect(() => {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { window.location.href = '/login'; return; }
+      if (!user) { window.location.href = '/'; return; }
       setUser(user);
 
       const [{ data: prof }, { data: projs }] = await Promise.all([

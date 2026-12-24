@@ -72,7 +72,7 @@ export default function AboutPage() {
       <section className="about-hero">
         <p className="about-mission"><strong>Our mission:</strong> Get important work done while giving students real, paid experience doing it.</p>
         <span className="about-kicker" style={{marginTop:36,marginBottom:0}}>Our story · Founded 2021</span>
-        <h1>We built the workforce we <em className="about-highlight">wished we'd had.</em></h1>
+        <h1>We built the workforce we<br /><em className="about-highlight">wished we'd had.</em></h1>
         <div style={{maxWidth:690,margin:'0 auto'}}>
           <p className="about-body">After years of building products, we knew finding people was only the beginning. Someone still had to scope the work, train the team, manage the project and check the results. Even getting people paid could turn into a four-month procurement nightmare.</p>
           <p className="about-body">We built Work Simplr to take that messy middle off your plate.</p>

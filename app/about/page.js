@@ -1,12 +1,13 @@
 import SiteFooter from '../marketing/SiteFooter';
 import SiteHeader from '../marketing/SiteHeader';
 import Link from 'next/link';
+import MessyMiddle from './MessyMiddle';
 
 const SERIF = "'DM Serif Display', serif";
-
-const title = 'About Work Simplr | On-Demand Student Teams';
-const description = 'Meet the people behind Work Simplr and learn how we connect employers with student teams for project work.';
-const image = { url: '/og-work-simplr.png', width: 1200, height: 630, alt: 'Work Simplr: on-demand student teams' };
+const title = 'About Work Simplr | On-demand student workforce';
+const description = 'Meet the team behind Work Simplr. We run market research, test products, and clean up data with managed, paid student teams.';
+const image = { url: '/og-work-simplr.png', width: 1200, height: 630, alt: 'Work Simplr: on-demand student workforce' };
+const BOOK = 'https://calendar.app.google/9bunhtmcgdNbGzwr8';
 
 export const metadata = {
   title,
@@ -16,28 +17,125 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: [image] },
 };
 
+const styles = `
+.ws-about .about-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ws-about .about-outcomes{font-size:clamp(1rem,2.2vw,1.25rem);font-weight:700;text-align:center;line-height:1.7;margin:22px auto 0;color:#fff}
+.ws-about .about-outcomes span{color:#ffd0a6}
+.ws-about .about-process{font-size:.93rem;line-height:1.7;color:rgba(255,255,255,.73);text-align:center;max-width:780px;margin:24px auto 0}
+.ws-about .about-box-visual{max-width:540px;margin:auto;width:100%;padding:8px 0}
+
+@font-face{font-family:'WorkSimplrAboutScript';src:url('/review-media/Caveat_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.ws-about{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%);color:#fff;min-height:100vh}
+.ws-about .about-section{padding:72px 24px;max-width:960px;margin:auto}
+.ws-about .about-kicker{display:block;color:#F08C4E;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.ws-about .about-title{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.18;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 22px}
+.ws-about .about-body{color:rgba(255,255,255,.80);line-height:1.75;font-size:1rem;margin:0 0 16px}
+.ws-about .about-hero{padding:140px 24px 58px;max-width:920px;margin:auto;text-align:center}
+.ws-about .about-hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.55rem);margin:24px 0;line-height:1.13}
+.ws-about .about-mission{max-width:765px;margin:auto;font-size:clamp(1.04rem,2.5vw,1.25rem);line-height:1.6;color:#fff}
+.ws-about .about-mission strong{color:#F08C4E;font-weight:700}
+.ws-about .about-highlight{color:#F08C4E}
+.ws-about .about-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}
+.ws-about .about-black-box{width:100%;height:auto;display:block;border-radius:18px;border:1px solid rgba(224,123,57,.28);background:#081A30}
+.ws-about .about-how{font-family:'WorkSimplrAboutScript',cursive;color:#FF9A53;font-size:1.6em;line-height:.8;font-weight:700;display:inline-block;transform:rotate(-7deg);white-space:nowrap;margin:0 .05em}
+.ws-about .about-flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px 0 16px;padding:0;list-style:none}
+.ws-about .about-flow li{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:.93rem}
+.ws-about .about-flow li:not(:last-child)::after{content:'→';font-size:1.2rem;color:#F08C4E}
+.ws-about .about-reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:center;margin:24px auto}
+.ws-about .about-reach div{padding:20px 10px;border-top:1px solid rgba(240,140,78,.4)}
+.ws-about .about-reach strong{display:block;font-family:'DM Serif Display',serif;color:#F08C4E;font-weight:400;font-size:clamp(1.5rem,3.5vw,2.4rem);margin-bottom:5px}
+.ws-about .about-reach span{color:rgba(255,255,255,.75);font-size:.9rem}
+.ws-about .about-cta{background:#E07B39;color:#081A30;border-radius:999px;font-weight:700;padding:14px 26px;display:inline-block;text-decoration:none}
+.ws-about .about-cta:focus-visible,.ws-about .about-student:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.ws-about .about-student{color:rgba(255,255,255,.80);text-underline-offset:4px;font-size:.91rem}
+.ws-about .about-divider{max-width:960px;margin:0 auto;border-top:1px solid rgba(255,255,255,.09)}
+@media(max-width:720px){.ws-about .about-split{grid-template-columns:1fr;gap:24px}.ws-about .about-hero{padding-top:116px;padding-bottom:44px}.ws-about .about-section{padding:48px 24px}.ws-about .about-reach{gap:6px}.ws-about .about-flow{justify-content:flex-start}}
+@media(max-width:400px){.ws-about .about-reach{grid-template-columns:1fr}.ws-about .about-section{padding:42px 20px}.ws-about .about-hero{padding-inline:20px}}
+`;
+
 export default function AboutPage() {
   return (
-    <div style={{ fontFamily: 'DM Sans, sans-serif', background: 'linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%)', minHeight: '100vh', color: 'white' }}>
-
-      {/* Nav */}
+    <div className="ws-about">
+      <style>{styles}</style>
       <SiteHeader />
+      <section className="about-hero">
+        <p className="about-mission"><strong>Our mission:</strong> Get important work done while giving students real, paid experience doing it.</p>
+        <span className="about-kicker" style={{marginTop:36,marginBottom:0}}>Our story</span>
+        <h1>We built the workforce we <em className="about-highlight">wished we'd had.</em></h1>
+        <div style={{maxWidth:690,margin:'0 auto'}}>
+          <p className="about-body">After years of building products, we knew finding people was only the beginning. Someone still had to scope the work, train the team, manage the project and check the results. Even getting people paid could turn into a four-month procurement nightmare.</p>
+          <p className="about-body">We built Work Simplr to take that messy middle off your plate.</p>
+        </div>
+      </section>
+      <div className="about-divider" />
 
-      {/* Hero */}
-      <section style={{ paddingTop: 140, paddingBottom: 80, textAlign: 'center', maxWidth: 760, margin: '0 auto', padding: '140px 24px 80px' }}>
-        <div style={{ display: 'inline-block', background: 'rgba(224,123,57,0.1)', border: '1px solid rgba(224,123,57,0.25)', borderRadius: 999, padding: '4px 16px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 28 }}>Our Story</div>
-        <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem,5vw,3.4rem)', fontWeight: 400, lineHeight: 1.15, marginBottom: 24 }}>
-          We built the platform we<br />
-          <em style={{ color: '#F08C4E' }}>wished had existed.</em>
-        </h1>
-        <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.8, maxWidth: 580, margin: '0 auto' }}>
-          Work Simplr started with a simple observation: the gap between "we need help" and "deliverable in hand" is where projects go to die. So we built a system to close it.
-        </p>
+      <section className="about-section">
+        <div style={{textAlign:'center',maxWidth:760,margin:'auto'}}>
+          <span className="about-kicker">What we do</span>
+          <h2 className="about-title">We run market research, test products, and clean up data.</h2>
+          <p className="about-body">Without adding it to your team’s plate. We recruit, train, manage and pay the student team, so you don't have to.</p>
+          <p className="about-body" style={{marginBottom:0}}>Four-week sprints start once the scope and handoff are ready.</p>
+          <p className="about-body" style={{marginTop:26,fontWeight:700,fontSize:'1.15rem'}}>High tech <span className="about-how" aria-hidden="true">+</span><span className="about-sr-only"> plus </span> high touch.</p>
+          <p className="about-body" style={{marginBottom:0}}>AI helps us scope the work. Real people do it, and human judgment is built into what we deliver.</p>
+        </div>
       </section>
 
-      {/* Divider */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', maxWidth: 860, margin: '0 auto' }} />
+      <div className="about-divider" />
+      <section className="about-section" style={{paddingBottom:42}}>
+        <div style={{textAlign:'center'}}>
+          <span className="about-kicker">The messy middle</span>
+          <h2 className="about-title" style={{marginBottom:8}}>Mess in. <span className="about-highlight">Decisions out.</span></h2>
+        </div>
+        <MessyMiddle />
+        <p className="about-outcomes">Finished work. <span>Evidence you can trust.</span> Timely decisions.</p>
+      </section>
 
+      <div className="about-divider" />
+      <section className="about-section">
+        <div className="about-split">
+          <div>
+            <span className="about-kicker">The difference</span>
+            <h2 className="about-title">Finding talent is one step.<br /><span className="about-highlight">And then what?</span></h2>
+            <p className="about-body" style={{fontSize:'1.15rem',fontWeight:700}}>Some people keep the <span className="about-how">how</span> a secret. We'd rather show you.</p>
+            <p className="about-body">We’ll even show you how the work gets done, so you can trust what comes back. You see the scope, the process and the evidence behind the results without having to manage the work yourself.</p>
+          </div>
+          <div className="about-box-visual" aria-hidden="true">
+            <svg viewBox="0 0 520 330" role="presentation" style={{display:'block',width:'100%',height:'auto'}} >
+              <g fill="none" stroke="#ff982f" strokeWidth="2.2" strokeLinejoin="round">
+                <path fill="#050e1d" d="M96 183 259 132 421 183 259 240Z"/>
+                <path fill="#0c1522" d="M96 183 259 240 259 313 96 254Z"/>
+                <path fill="#080f1b" d="M259 240 421 183 421 254 259 313Z"/>
+                <path fill="#111f30" d="M96 183 45 138 201 82 259 132Z"/>
+                <path fill="#080f1b" d="M259 132 319 83 477 138 421 183Z"/>
+                <path strokeDasharray="4 7" opacity=".6" d="M259 154V62"/>
+                <path strokeDasharray="4 7" opacity=".6" d="M214 166 150 52"/>
+                <path strokeDasharray="4 7" opacity=".6" d="M303 166 377 53"/>
+              </g>
+              <g textAnchor="middle" fontWeight="700" fill="#ffd0a6" fontSize="19">
+                <text x="142" y="49" transform="rotate(-8 142 49)">Scope</text>
+                <text x="260" y="39" fill="#ff983e">Recruit</text>
+                <text x="378" y="55" transform="rotate(8 378 55)">Train</text>
+                <text x="138" y="102" fill="#8fb8e6" transform="rotate(-5 138 102)">Manage</text>
+                <text x="380" y="105" fill="#8fb8e6" transform="rotate(7 380 105)">Quality checks</text>
+                <text x="260" y="110" fill="#ffd0a6">Pay / EOR</text>
+              </g>
+              <text x="173" y="235" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(20 173 235)">Work</text>
+              <text x="338" y="241" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(-20 338 241)">Simplr</text>
+            </svg>
+          </div>
+        </div>
+        <p className="about-process">Scope and planning · Recruiting and training · Project management · Quality checks · Hiring and payment (employer of record, EOR, where applicable)</p>
+      </section>
+
+      <div className="about-divider" />
+      <section className="about-section" style={{textAlign:'center'}}>
+        <span className="about-kicker">Our reach</span>
+        <div className="about-reach">
+          <div><strong>15,000+</strong><span>Projects</span></div>
+          <div><strong>1,000+</strong><span>School partners</span></div>
+          <div><strong>2021</strong><span>Founded</span></div>
+        </div>
+      </section>
 
       {/* Team */}
       <section style={{ padding: '72px 24px', maxWidth: 860, margin: '0 auto' }}>
@@ -45,7 +143,7 @@ export default function AboutPage() {
           <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 16 }}>The Team</div>
           <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 400 }}>The people behind SprintWork™</h2>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 32, justifyItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 32, justifyItems: 'center' }}>
           {[
             {
               img: '/headshot-jodi.jpg',
@@ -62,7 +160,7 @@ export default function AboutPage() {
               isQuote: false,
             },
           ].map(person => (
-            <div key={person.name} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '36px 32px', maxWidth: 400, width: '100%' }}>
+            <div key={person.name} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '36px 32px', maxWidth: 400, width: '100%', boxSizing: 'border-box' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 20, marginBottom: 20 }}>
                 <img
                   src={person.img}
@@ -74,7 +172,7 @@ export default function AboutPage() {
                   <div style={{ fontSize: '0.82rem', color: '#E07B39', fontWeight: 500 }}>{person.title}</div>
                 </div>
               </div>
-              <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.75, fontStyle: person.isQuote ? 'italic' : 'normal', margin: 0 }}>
+              <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.75, fontStyle: person.isQuote ? 'italic' : 'normal', margin: 0 }}>
                 {person.bio}
               </p>
             </div>
@@ -82,79 +180,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-            {/* Founding story */}
-      <section className="about-founding-grid" style={{ padding: '72px 24px', maxWidth: 860, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
-        <div>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 16 }}>Founded 2021</div>
-          <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 400, lineHeight: 1.25, marginBottom: 20 }}>From EdTech veteran to workforce innovator</h2>
-          <p style={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.8, marginBottom: 16 }}>
-            After 30+ years scaling products at Pearson and watching organizations struggle to get real work done — not just staffed — our founder Jodi Mac built Work Simplr to solve the root problem.
-          </p>
-          <p style={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.8 }}>
-            The insight: companies don't fail at execution because they lack talent. They fail because the work was never properly defined, scoped, or structured before anyone started.
-          </p>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {[
-            { num: '5,000+', label: 'Projects delivered' },
-            { num: '98%', label: 'Completion rate' },
-            { num: '2 weeks', label: 'Average sprint time' },
-            { num: '590+', label: 'School partners' },
-          ].map(s => (
-            <div key={s.label} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, padding: '18px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '1.4rem', fontFamily: SERIF, color: '#E07B39', fontWeight: 400 }}>{s.num}</span>
-              <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)' }}>{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section style={{ background: '#0A2342', padding: '72px 24px', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 20 }}>Mission</div>
-          <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.4rem)', fontWeight: 400, lineHeight: 1.3, color: 'white' }}>
-            "Get messy work done—as easily as booking a flight."
-          </h2>
-          <p style={{ marginTop: 24, color: 'rgba(255,255,255,0.45)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-            We've built the operating system for getting real work done using AI scoping and emerging talent for execution.
-          </p>
-        </div>
-      </section>
-
-      {/* How we're different */}
-      <section style={{ padding: '72px 24px', maxWidth: 960, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 48 }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 16 }}>The Difference</div>
-          <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 400 }}>SprintWork™ vs. everything else</h2>
-        </div>
-        <div className="about-diff-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20 }}>
-          {[
-            { label: 'Staffing agencies', vs: 'Place people\nYou manage the work', us: 'We scope, structure\n& deliver outcomes' },
-            { label: 'Freelance platforms', vs: 'Browse profiles\nHope for the best', us: 'AI-scoped briefs\n28-day sprint delivery' },
-            { label: 'AI alone', vs: 'Time training models\nRisk without audit\nNo repeatability', us: 'Workflow documentation\naudit trail + compounding\noperational knowledge' },
-          ].map(c => (
-            <div key={c.label} style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '12px 20px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{c.label}</div>
-              <div style={{ padding: '20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                <div>
-                  <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.3)', marginBottom: 8, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>Them</div>
-                  <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{c.vs}</div>
-                </div>
-                <div style={{ borderLeft: '1px solid rgba(224,123,57,0.2)', paddingLeft: 16 }}>
-                  <div style={{ fontSize: '0.65rem', color: '#E07B39', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>Us</div>
-                  <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{c.us}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Clients */}
       <section style={{ background: '#0A2342', padding: '56px 24px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 32 }}>Trusted by</div>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: 32 }}>Trusted by</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 40 }}>
             {['/logo-gates-white.svg','/logo-electude.png','/logo-vista.png','/logo-edl-new.svg','/logo-cuboulder-white.png'].map(src => (
               <img key={src} src={src} alt="" style={{ height: 32, width: 'auto', opacity: 0.6, filter: 'brightness(1.2)', objectFit: 'contain' }} />
@@ -162,16 +192,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-{/* CTA */}
-      <section style={{ padding: '72px 24px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.4rem)', fontWeight: 400, marginBottom: 16 }}>Ready to run your first sprint?</h2>
-        <p style={{ color: 'rgba(255,255,255,0.45)', marginBottom: 32, fontSize: '0.95rem' }}>Join 200+ companies who've stopped managing work and started shipping it.</p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-          <Link href="/students" style={{ padding: '14px 28px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 999, color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.95rem' }}>Join as a Sprint-Tern™</Link>
-        </div>
-      </section>
 
-      {/* Footer */}
+      <section className="about-section" style={{textAlign:'center'}}>
+        <h2 className="about-title">Ready to get something off your plate?</h2>
+        <p className="about-body">Tell us what you need done. We'll talk through the scope and what finished work could look like.</p>
+        <a href={BOOK} className="about-cta" target="_blank" rel="noopener noreferrer">Talk through a project (15 min)</a>
+        <p style={{marginTop:22}}><Link className="about-student" href="/students">Student looking for paid project work?</Link></p>
+      </section>
       <SiteFooter />
     </div>
   );

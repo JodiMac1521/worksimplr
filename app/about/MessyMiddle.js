@@ -1,0 +1,156 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const paths = [
+  {
+    "color": "#ff983e",
+    "d": "M341 92C335 98 314 139 305 132C295 125 288 49 285 47C281 46 292 116 285 125C278 134 223 109 242 101C262 94 396 73 403 78C410 82 302 133 285 127C268 121 287 45 303 42C319 40 393 100 382 110C371 120 242 96 235 104C228 112 334 163 337 159C341 155 244 83 254 79C264 75 406 133 398 135C391 138 223 100 209 93C195 86 308 90 314 93C320 95 245 110 246 108C247 106 320 70 320 81C320 92 257 153 248 172C238 191 260 189 262 196C264 203 262 209 262 212"
+  },
+  {
+    "color": "#ffd0a6",
+    "d": "M419 100C380 103 193 123 182 118C172 112 336 66 357 66C378 67 329 123 307 121C285 119 208 53 226 55C244 56 414 123 414 129C414 136 245 99 226 94C207 89 294 96 301 99C308 102 274 120 268 110C261 101 259 39 263 43C266 48 288 132 287 138C287 144 266 76 262 79C258 82 268 156 264 156C260 157 222 97 240 83C259 68 373 62 375 69C378 77 269 123 254 127C240 131 286 87 290 94C295 102 282 155 280 172C278 189 280 189 280 196C280 203 280 209 280 212"
+  },
+  {
+    "color": "#8fb8e6",
+    "d": "M208 154C223 139 280 75 299 67C318 60 336 101 320 110C304 119 218 130 202 121C186 112 210 51 224 56C238 61 296 143 286 151C275 158 142 110 160 101C178 92 388 90 395 97C401 103 210 146 197 139C185 133 320 66 322 58C323 49 200 81 207 89C214 96 355 98 363 103C371 108 265 121 255 118C245 115 297 86 302 85C308 84 302 116 290 110C278 104 224 47 230 48C237 48 314 91 328 111C341 132 317 158 312 172C307 186 300 189 298 196C296 203 298 209 298 212"
+  }
+];
+const labels = [
+  {
+    "text": "SCOPE",
+    "delay": 1.1,
+    "x": -90,
+    "y": -87,
+    "a": -13,
+    "color": "#ffd0a6"
+  },
+  {
+    "text": "ONBOARD",
+    "delay": 1.6300000000000001,
+    "x": 65,
+    "y": -90,
+    "a": 10,
+    "color": "#8fb8e6"
+  },
+  {
+    "text": "TRAIN",
+    "delay": 2.16,
+    "x": -110,
+    "y": 70,
+    "a": -8,
+    "color": "#ff983e"
+  },
+  {
+    "text": "GET PAID",
+    "delay": 2.6900000000000004,
+    "x": 153,
+    "y": -8,
+    "a": 14,
+    "color": "#ffd0a6"
+  },
+  {
+    "text": "MANAGE",
+    "delay": 3.22,
+    "x": -122,
+    "y": 12,
+    "a": -12,
+    "color": "#8fb8e6"
+  },
+  {
+    "text": "CHECK THE WORK",
+    "delay": 3.7500000000000004,
+    "x": 106,
+    "y": 86,
+    "a": 5,
+    "color": "#ffd0a6"
+  }
+];
+const colors = ['#ff983e','#ffd0a6','#8fb8e6'];
+
+const animationCSS = `
+.ws-about-motion{position:relative;margin:26px auto 0;background:#0a2342;border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:18px 22px 20px;overflow:hidden;text-align:center}
+.ws-about-motion svg{width:100%;height:auto;display:block;overflow:visible}
+.ws-about-motion .mm-mobile{display:none}
+.ws-about-motion .mm-draw{stroke-dasharray:1;stroke-dashoffset:0}
+.ws-about-motion .mm-burst{opacity:0;transform-origin:0 0;paint-order:stroke fill;stroke:#0a2342;stroke-width:1.5px;stroke-linejoin:round;letter-spacing:.4px}
+.ws-about-motion .mm-playing .mm-draw{stroke-dashoffset:1;animation:mmDraw var(--dur,1s) var(--delay,0s) ease-out forwards}
+.ws-about-motion .mm-playing .mm-in{--dur:.9s}
+.ws-about-motion .mm-playing .mm-0{--dur:2s;--delay:.9s}
+.ws-about-motion .mm-playing .mm-1{--dur:2s;--delay:1.2s}
+.ws-about-motion .mm-playing .mm-2{--dur:2s;--delay:1.5s}
+.ws-about-motion .mm-playing .mm-exit{--delay:3.8s;--dur:.65s}
+.ws-about-motion .mm-playing .mm-straight{--delay:4.3s;--dur:1.25s}
+.ws-about-motion .mm-playing .mm-burst{animation:mmPop .60s var(--delay) both}
+.ws-about-motion .mm-playing .mm-brand{opacity:0;animation:mmAppear .4s 4.05s forwards}
+.ws-about-motion .mm-playing .mm-result{opacity:0;animation:mmAppear .6s 5.25s forwards}
+.ws-about-motion .mm-playing .mm-arrow{opacity:0;animation:mmAppear .15s 5.55s forwards}
+@keyframes mmDraw{to{stroke-dashoffset:0}}
+@keyframes mmAppear{from{opacity:0}to{opacity:1}}
+@keyframes mmPop{0%{opacity:0;transform:translate(0,0) scale(.18) rotate(-12deg)}16%{opacity:1;transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6)) scale(1.12) rotate(var(--angle))}42%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--angle))}76%{opacity:.85;transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55)) scale(.85) rotate(var(--angle))}100%{opacity:0;transform:translate(0,0) scale(.15) rotate(12deg)}}
+.ws-about-motion .mm-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0}
+.ws-about-motion button{font:inherit;font-size:.83rem;border:1px solid rgba(255,152,62,.6);border-radius:999px;background:transparent;color:#ffd0a6;cursor:pointer;padding:7px 16px}
+.ws-about-motion button:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:620px){.ws-about-motion{padding:14px 8px 16px}.ws-about-motion .mm-desktop{display:none}.ws-about-motion .mm-mobile{display:block}}
+@media(prefers-reduced-motion:reduce){.ws-about-motion .mm-playing *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.ws-about-motion .mm-playing .mm-burst{opacity:0!important}}
+`;
+
+function Diagram({ mobile }) {
+  const transform = mobile ? 'translate(30 36)' : 'translate(150 45)';
+  const origin = mobile ? 'translate(315 147)' : 'translate(435 156)';
+  const exitPaths = mobile
+    ? ['M292 248C292 266 314 273 314 280','M310 248C310 267 314 274 314 280','M328 248C328 266 314 273 314 280']
+    : ['M412 257C412 291 448 298 523 298','M430 257C430 291 448 298 523 298','M448 257C448 289 469 298 523 298'];
+  return (
+    <svg className={mobile ? 'mm-mobile' : 'mm-desktop'} viewBox={mobile ? '0 0 620 425' : '0 0 1000 360'} aria-hidden="true" focusable="false">
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4">
+        <path className="mm-draw mm-in" pathLength="1" stroke={colors[0]} d={mobile ? 'M26 144H186C206 144 210 143 224 139' : 'M55 153H250C272 153 280 151 312 146'} />
+        <circle cx={mobile ? '26' : '55'} cy={mobile ? '144' : '153'} r="4.8" fill={colors[0]} />
+        <g transform={transform}>{paths.map((p,i) => <path key={i} className={'mm-draw mm-'+i} pathLength="1" stroke={p.color} d={p.d}/>)}</g>
+        {exitPaths.map((d,i) => <path key={i} className="mm-draw mm-exit" pathLength="1" stroke={colors[i]} d={d}/>)}
+        <path className="mm-draw mm-straight" pathLength="1" stroke={colors[0]} d={mobile ? 'M314 280V337' : 'M523 298H941'} />
+        <path className="mm-arrow" stroke={colors[0]} d={mobile ? 'M300 324L314 337L328 324' : 'M925 281L941 298L925 315'} />
+      </g>
+      <text x={mobile ? '26' : '55'} y={mobile ? '116' : '125'} fill="#f5f1e8" fontSize={mobile ? '28' : '24'} fontWeight="700">Find talent.</text>
+      <g transform={origin}>{labels.map(label => <text key={label.text} className="mm-burst" style={{'--delay':label.delay+'s','--dx':(mobile ? label.x*.78 : label.x)+'px','--dy':label.y+'px','--angle':label.a+'deg'}} x="0" y="0" textAnchor="middle" dominantBaseline="middle" fill={label.color} fontSize={mobile ? '29' : '25'} fontWeight="800">{label.text}</text>)}</g>
+      <g className="mm-brand">
+        <rect x={mobile ? '205' : '530'} y={mobile ? '274' : '274'} width={mobile ? '218' : '172'} height="48" rx="24" fill="#ff983e"/>
+        <text x={mobile ? '314' : '616'} y={mobile ? '305' : '304'} textAnchor="middle" fill="#0a2342" fontSize={mobile ? '26' : '20'} fontWeight="700">Work Simplr</text>
+      </g>
+      <g className="mm-result">
+        <text x={mobile ? '314' : '936'} y={mobile ? '371' : '232'} textAnchor={mobile ? 'middle' : 'end'} fill="#fff" fontSize={mobile ? '32' : '29'} fontWeight="700">We clear your plate.</text>
+        <text x={mobile ? '314' : '936'} y={mobile ? '407' : '263'} textAnchor={mobile ? 'middle' : 'end'} fill="#ff983e" fontSize={mobile ? '29' : '23'} fontStyle="italic" fontWeight="700">You make the call.</text>
+      </g>
+    </svg>
+  );
+}
+
+export default function MessyMiddle() {
+  const ref = useRef(null);
+  const [run, setRun] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) {
+      setPlaying(true); setRun(n=>n+1); return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e=>e.isIntersecting)) {
+        setPlaying(true); setRun(n=>n+1); observer.disconnect();
+      }
+    }, {threshold:.22});
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <figure className="ws-about-motion" ref={ref} aria-label="Find talent. Scope, onboard, train, pay, manage and check the work. Work Simplr manages the messy middle. We clear your plate. You make the call.">
+      <style>{animationCSS}</style>
+      <div key={run} className={playing ? 'mm-playing' : ''}><Diagram mobile={false}/><Diagram mobile={true}/></div>
+      <div className="mm-controls">
+        <button type="button" onClick={()=>{setPlaying(true);setRun(n=>n+1)}}>↻ Replay</button>
+        <button type="button" onClick={()=>setPlaying(false)}>Show final frame</button>
+      </div>
+    </figure>
+  );
+}

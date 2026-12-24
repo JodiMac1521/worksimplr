@@ -154,3 +154,66 @@ export default function MessyMiddle() {
     </figure>
   );
 }
+
+
+const boxCSS = `
+.ws-about-openbox{margin:0;width:100%;text-align:center}
+.ws-about-openbox svg{display:block;width:100%;height:auto;overflow:visible}
+.ws-about-openbox .box-lid-closed{opacity:0}
+.ws-about-openbox .box-flap{transform-box:fill-box;transform-origin:center bottom}
+.ws-about-openbox .box-word{transform-origin:0 0}
+.ws-about-openbox .box-playing .box-lid-closed{opacity:1;animation:boxClosed .42s .18s ease-in forwards}
+.ws-about-openbox .box-playing .box-flap{opacity:0;animation:boxOpen .60s .30s cubic-bezier(.2,.75,.3,1) forwards}
+.ws-about-openbox .box-playing .box-word{opacity:0;animation:boxReveal .70s var(--delay) cubic-bezier(.2,.75,.3,1) forwards}
+.ws-about-openbox .box-playing .box-rays{opacity:0;animation:boxRay .5s 1.15s forwards}
+@keyframes boxClosed{to{opacity:0}}
+@keyframes boxOpen{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
+@keyframes boxReveal{from{opacity:0;transform:translateY(var(--rise)) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes boxRay{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.ws-about-openbox .box-playing .box-flap,.ws-about-openbox .box-playing .box-word{animation:none!important;opacity:1!important;transform:none} .ws-about-openbox .box-playing .box-rays{animation:none!important;opacity:.5!important}.ws-about-openbox .box-playing .box-lid-closed{opacity:0!important}}
+`;
+
+const boxWords = [
+ {text:'Scope',x:142,y:49,angle:-8,color:'#ffd0a6',delay:.95},
+ {text:'Recruit',x:260,y:39,angle:0,color:'#ff983e',delay:1.09},
+ {text:'Train',x:378,y:55,angle:8,color:'#ffd0a6',delay:1.23},
+ {text:'Manage',x:138,y:102,angle:-5,color:'#8fb8e6',delay:1.37},
+ {text:'Pay / EOR',x:260,y:110,angle:0,color:'#ffd0a6',delay:1.51},
+ {text:'Quality checks',x:380,y:105,angle:7,color:'#8fb8e6',delay:1.65}
+];
+
+export function OpenBox() {
+  const ref=useRef(null);
+  const [playing,setPlaying]=useState(false);
+  useEffect(()=>{
+    const el=ref.current;
+    if(!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!('IntersectionObserver' in window)){setPlaying(true);return;}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){setPlaying(true);observer.disconnect();}
+    },{threshold:.35});
+    observer.observe(el);
+    return ()=>observer.disconnect();
+  },[]);
+  return (
+    <figure className="ws-about-openbox" ref={ref} aria-label="The Work Simplr black box opens to reveal scoping, recruiting, training, managing, payment and quality checks.">
+      <style>{boxCSS}</style>
+      <svg className={playing?'box-playing':''} viewBox="0 0 520 330" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#ff982f" strokeWidth="2.2" strokeLinejoin="round">
+          <path fill="#000000" d="M96 183 259 132 421 183 259 240Z"/>
+          <path fill="#000000" d="M96 183 259 240 259 313 96 254Z"/>
+          <path fill="#080808" d="M259 240 421 183 421 254 259 313Z"/>
+          <path className="box-flap" fill="#101010" d="M96 183 45 138 201 82 259 132Z"/>
+          <path className="box-flap" fill="#0b0b0b" d="M259 132 319 83 477 138 421 183Z"/>
+          <path className="box-lid-closed" fill="#141414" d="M96 183 259 132 421 183 259 240Z"/>
+          <g className="box-rays" opacity=".5" strokeDasharray="4 7">
+            <path d="M259 154V62"/><path d="M214 166 150 52"/><path d="M303 166 377 53"/>
+          </g>
+        </g>
+        {boxWords.map(w=><g key={w.text} transform={`translate(${w.x} ${w.y}) rotate(${w.angle})`}><text x="0" y="0" className="box-word" textAnchor="middle" fontWeight="700" fontSize="19" fill={w.color} style={{'--rise':(160-w.y)+'px','--delay':w.delay+'s'}}>{w.text}</text></g>)}
+        <text x="173" y="235" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(20 173 235)">Work</text>
+        <text x="338" y="241" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(-20 338 241)">Simplr</text>
+      </svg>
+    </figure>
+  );
+}

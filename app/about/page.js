@@ -1,7 +1,7 @@
 import SiteFooter from '../marketing/SiteFooter';
 import SiteHeader from '../marketing/SiteHeader';
 import Link from 'next/link';
-import MessyMiddle from './MessyMiddle';
+import MessyMiddle, { OpenBox } from './MessyMiddle';
 
 const SERIF = "'DM Serif Display', serif";
 const title = 'About Work Simplr | On-demand student workforce';
@@ -110,30 +110,7 @@ export default function AboutPage() {
             <p className="about-body" style={{fontSize:'1.15rem',fontWeight:700}}>Some people keep the <span className="about-how">how</span> a secret. We'd rather show you.</p>
             <p className="about-body">We’ll even show you how the work gets done, so you can trust what comes back. You see the scope, the process and the evidence behind the results without having to manage the work yourself.</p>
           </div>
-          <div className="about-box-visual" aria-hidden="true">
-            <svg viewBox="0 0 520 330" role="presentation" style={{display:'block',width:'100%',height:'auto'}} >
-              <g fill="none" stroke="#ff982f" strokeWidth="2.2" strokeLinejoin="round">
-                <path fill="#050e1d" d="M96 183 259 132 421 183 259 240Z"/>
-                <path fill="#0c1522" d="M96 183 259 240 259 313 96 254Z"/>
-                <path fill="#080f1b" d="M259 240 421 183 421 254 259 313Z"/>
-                <path fill="#111f30" d="M96 183 45 138 201 82 259 132Z"/>
-                <path fill="#080f1b" d="M259 132 319 83 477 138 421 183Z"/>
-                <path strokeDasharray="4 7" opacity=".6" d="M259 154V62"/>
-                <path strokeDasharray="4 7" opacity=".6" d="M214 166 150 52"/>
-                <path strokeDasharray="4 7" opacity=".6" d="M303 166 377 53"/>
-              </g>
-              <g textAnchor="middle" fontWeight="700" fill="#ffd0a6" fontSize="19">
-                <text x="142" y="49" transform="rotate(-8 142 49)">Scope</text>
-                <text x="260" y="39" fill="#ff983e">Recruit</text>
-                <text x="378" y="55" transform="rotate(8 378 55)">Train</text>
-                <text x="138" y="102" fill="#8fb8e6" transform="rotate(-5 138 102)">Manage</text>
-                <text x="380" y="105" fill="#8fb8e6" transform="rotate(7 380 105)">Quality checks</text>
-                <text x="260" y="110" fill="#ffd0a6">Pay / EOR</text>
-              </g>
-              <text x="173" y="235" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(20 173 235)">Work</text>
-              <text x="338" y="241" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(-20 338 241)">Simplr</text>
-            </svg>
-          </div>
+          <div className="about-box-visual"><OpenBox /></div>
         </div>
         <p className="about-process">Scope and planning · Recruiting and training · Project management · Quality checks · Hiring and payment (employer of record, EOR, where applicable)</p>
       </section>

@@ -226,3 +226,35 @@ export function OpenBox() {
     </figure>
   );
 }
+
+
+export function StudentPayCount(){
+  const ref=useRef(null);
+  const [amount,setAmount]=useState(1000000);
+  useEffect(()=>{
+    const el=ref.current;
+    if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+    let animation=0,observer;
+    setAmount(0);
+    const start=()=>{
+      let started=0;
+      const tick=(now)=>{
+        if(!started)started=now;
+        const progress=Math.min((now-started)/1400,1);
+        const eased=1-Math.pow(1-progress,2);
+        setAmount(progress===1?1000000:Math.floor(eased*1000)*1000);
+        if(progress<1)animation=requestAnimationFrame(tick);
+      };
+      animation=requestAnimationFrame(tick);
+    };
+    observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.6)){observer.disconnect();start();}
+    },{threshold:.6});
+    observer.observe(el);
+    return ()=>{observer.disconnect();if(animation)cancelAnimationFrame(animation);};
+  },[]);
+  return <strong ref={ref} style={{fontVariantNumeric:'tabular-nums',minHeight:'1.2em'}}>
+    <span className="about-sr-only">$1M+</span>
+    <span aria-hidden="true" style={{fontFamily:'inherit',fontSize:'inherit',color:'inherit'}}>{amount>=1000000?'$1M+':amount===0?'$0':'$'+Math.round(amount/1000)+'K'}</span>
+  </strong>;
+}

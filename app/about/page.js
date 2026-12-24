@@ -1,7 +1,7 @@
 import SiteFooter from '../marketing/SiteFooter';
 import SiteHeader from '../marketing/SiteHeader';
 import Link from 'next/link';
-import MessyMiddle, { OpenBox } from './MessyMiddle';
+import MessyMiddle, { OpenBox, StudentPayCount } from './MessyMiddle';
 
 const SERIF = "'DM Serif Display', serif";
 const title = 'About Work Simplr | On-demand student workforce';
@@ -119,7 +119,7 @@ export default function AboutPage() {
       <section className="about-section" style={{textAlign:'center'}}>
         <span className="about-kicker">Our reach</span>
         <div className="about-reach">
-          <div><strong>$1M+</strong><span>Paid to students</span></div>
+          <div><StudentPayCount /><span>Paid to students</span></div>
           <div><strong>15,000+</strong><span>Projects</span></div>
           <div><strong>1,000+</strong><span>School partners</span></div>
         </div>

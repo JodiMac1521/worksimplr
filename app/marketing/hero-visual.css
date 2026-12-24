@@ -1,18 +1,25 @@
-.ws-release-home #solution .hero-visual{margin:0;width:100%;max-width:560px;justify-self:end}
-#solution .hero-visual figcaption{font-family:Caveat,'Segoe Print',cursive;font-weight:700;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.1;text-align:center;color:#fff;margin-bottom:6px}
-#solution .hv-flow{display:block;width:100%;height:auto}
-#solution .hv-flow text{font:750 23px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em}
-#solution .hero-visual ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-#solution .hero-visual li{margin:0;padding:0 6px}
-#solution .hero-visual li a{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;padding:16px 8px 14px;border-radius:12px;background:#f8f5ef;color:#102943;text-decoration:none;text-align:center;font-weight:700;font-size:1rem;line-height:1.2}
-#solution .hero-visual li a:hover span{text-decoration:underline;text-underline-offset:3px}
-#solution .hero-visual li svg{display:block;width:100%;max-width:120px;height:auto}
+.ws-release-home #solution .hero-visual{position:relative;width:100%;max-width:460px;justify-self:center}
+#solution .hero-visual svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+#solution .hv-s{font-family:Caveat,'Segoe Print',cursive;font-weight:700}
+#solution .hv-shut,#solution .hv-cover{visibility:hidden}
+#solution .hv-open{visibility:hidden;position:absolute;left:25%;width:50%;top:53.5%;margin:0;padding:8px;min-height:44px;border:0;background:none;color:#ff983e;font:700 clamp(1.5rem,6.6vw,2rem)/1.1 Caveat,'Segoe Print',cursive;cursor:pointer}
 #solution .actions{margin-top:28px}
-.ws-release-home #solution{scroll-margin-top:72px}
-@media(min-width:1000px){.ws-release-home #solution>.wrap{grid-template-columns:1fr 1fr;gap:56px}}
-@media(max-width:760px){.ws-release-home #solution .hero-visual{justify-self:center;margin-top:22px}#solution .hero-visual li{padding:0 4px}#solution .hero-visual li a{font-size:.875rem;padding:12px 6px}}
+@media(min-width:1000px){.ws-release-home #solution{padding:40px 0 44px}.ws-release-home #solution>.wrap{grid-template-columns:1.1fr .9fr;gap:48px}}
+@media(max-width:760px){.ws-release-home #solution .hero-visual{margin-top:18px}}
+/* The box waits 2.4s, then opens. MarketingHome holds it shut until it is on screen. Without motion it is simply open. */
 @media(prefers-reduced-motion:no-preference){
-#solution .hv-tangle,#solution .hv-strand{stroke-dasharray:1;animation:hv-draw 1.3s ease-out both}
-#solution .hv-strand{animation-duration:.6s;animation-delay:1.1s}
-@keyframes hv-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#solution .hv-shut{visibility:visible;transform-origin:0 -44px;animation:hv-shut .35s 2.4s ease-in both}
+#solution .hv-lid{transform-origin:0 -44px;animation:hv-lid .45s 2.75s cubic-bezier(.2,1.3,.5,1) both}
+#solution .hv-cover{visibility:visible;transform-origin:0 216px;animation:hv-shut .8s 2.75s ease-in-out both}
+#solution .hv-fade{animation:hv-in .4s 2.6s both}
+#solution .hv-words{animation-delay:3.1s}
+#solution .hv-line{stroke-dasharray:1;animation:hv-line .4s 3.6s ease-out both}
+#solution .hv-end{animation-delay:3.9s}
+#solution .hv-open{animation:hv-out .2s 2.4s both}
+#solution .hv-wait *{animation-play-state:paused}
 }
+@keyframes hv-shut{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes hv-lid{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes hv-in{from{opacity:0}to{opacity:1}}
+@keyframes hv-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hv-out{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}

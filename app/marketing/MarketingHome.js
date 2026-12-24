@@ -32,7 +32,12 @@ export default function MarketingHome({ markup }) {
   on(back,()=>render(Math.max(0,index-1)));
   on(next,()=>render((index+1)%steps.length));
   jumps.forEach((jump,k)=>on(jump,()=>render(k)));
-  return ()=>abort.abort();
+  const visual=root.querySelector('.hero-visual');
+  const seen=new IntersectionObserver(([entry])=>visual.classList.toggle('hv-wait',!entry.isIntersecting),{threshold:Math.min(.85,.8*window.innerHeight/visual.offsetHeight)});
+  seen.observe(visual);
+  // Skip the wait: every part of the opening is timed from the 2.4s mark.
+  on(visual.querySelector('.hv-open'),()=>visual.getAnimations({subtree:true}).forEach(a=>{a.currentTime=Math.max(Number(a.currentTime),2400);}));
+  return ()=>{abort.abort();seen.disconnect();};
  }, [markup]);
  return <div className="ws-release-home" ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
 }

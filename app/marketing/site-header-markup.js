@@ -2,6 +2,7 @@ const nav = [
   ['How it works', '/#how'],
   ['Project Library', '/project-library'],
   ['Case Studies', '/case-studies'],
+  ['About', '/about'],
   ['Pricing', '/pricing'],
 ];
 const booking = 'https://calendar.app.google/9bunhtmcgdNbGzwr8';

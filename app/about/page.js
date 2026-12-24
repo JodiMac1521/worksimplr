@@ -21,7 +21,7 @@ const styles = `
 .ws-about .about-trusted{background:#fff;color:#0a2342;padding:56px 24px 52px}
 .ws-about .about-trusted-inner{max-width:960px;margin:0 auto;text-align:center}
 .ws-about .about-trusted h2{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:400;margin:0 0 32px}
-.ws-about .about-trusted h3{font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:#99501e;margin:0 0 19px;font-weight:700}
+.ws-about .about-trusted h3{font-family:'DM Sans',sans-serif;font-size:clamp(.9rem,1.4vw,1rem);letter-spacing:1.7px;text-transform:uppercase;color:#99501e;margin:0 0 19px;font-weight:700}
 .ws-about .about-trusted-group+.about-trusted-group{border-top:1px solid #e6e9ee;padding-top:28px;margin-top:26px}
 .ws-about .about-logo-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;list-style:none;padding:0;margin:0 auto;gap:16px 30px}
 .ws-about .about-logo{flex:0 1 178px;min-width:0;height:83px;display:grid;place-items:center;padding:8px 9px}
@@ -37,13 +37,13 @@ const styles = `
 @font-face{font-family:'WorkSimplrAboutScript';src:url('/review-media/Caveat_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 .ws-about{font-family:'DM Sans',sans-serif;background:linear-gradient(160deg,#0A2342 0%,#081A30 40%,#0A2342 100%);color:#fff;min-height:100vh}
 .ws-about .about-section{padding:72px 24px;max-width:960px;margin:auto}
-.ws-about .about-kicker{display:block;color:#F08C4E;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.ws-about .about-kicker{display:block;color:#F08C4E;font-size:clamp(.9rem,1.4vw,1rem);font-weight:700;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:16px}
 .ws-about .about-title{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.18;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 22px}
 .ws-about .about-body{color:rgba(255,255,255,.80);line-height:1.75;font-size:1rem;margin:0 0 16px}
 .ws-about .about-hero{padding:140px 24px 58px;max-width:920px;margin:auto;text-align:center}
 .ws-about .about-hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.55rem);margin:24px 0;line-height:1.13}
-.ws-about .about-mission{max-width:765px;margin:auto;font-size:clamp(1.04rem,2.5vw,1.25rem);line-height:1.6;color:#fff}
-.ws-about .about-mission strong{display:block;color:#FF9A53;font-family:'WorkSimplrAboutScript',cursive;font-weight:700;font-size:1.75em;line-height:1.15;transform:rotate(-4deg);margin:0 auto .22em}
+.ws-about .about-mission{max-width:765px;margin:auto;font-size:clamp(1.18rem,2.6vw,1.46rem);line-height:1.55;color:#fff}
+.ws-about .about-mission strong{display:block;color:#FF9A53;font-family:'WorkSimplrAboutScript',cursive;font-weight:700;font-size:1.85em;line-height:1.15;transform:rotate(-4deg);margin:0 auto .22em}
 .ws-about .about-highlight{color:#F08C4E}
 .ws-about .about-question{font-family:'WorkSimplrAboutScript',cursive;color:#FF9A53;font-size:1.3em;line-height:.96;font-weight:700;display:inline-block;transform:rotate(-5deg);margin-top:.1em;white-space:normal}
 .ws-about .about-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}
@@ -128,7 +128,7 @@ export default function AboutPage() {
       {/* Team */}
       <section style={{ padding: '72px 24px', maxWidth: 860, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#E07B39', marginBottom: 16 }}>The Team</div>
+          <div className="about-kicker">The Team</div>
           <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 400 }}>The people behind SprintWork™</h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 32, justifyItems: 'center' }}>

@@ -95,7 +95,7 @@ export default function AboutPage() {
       <section className="about-section" style={{paddingBottom:42}}>
         <div style={{textAlign:'center'}}>
           <span className="about-kicker">The messy middle</span>
-          <h2 className="about-title" style={{marginBottom:8}}>Mess in. <span className="about-highlight">Decisions out.</span></h2>
+          <h2 className="about-title" style={{marginBottom:8}}>Messy, important work in. <span className="about-highlight">Decisions out.</span></h2>
         </div>
         <MessyMiddle />
         <p className="about-outcomes">Finished work. <span>Evidence you can trust.</span> Timely decisions.</p>
@@ -107,7 +107,7 @@ export default function AboutPage() {
           <div>
             <span className="about-kicker">The difference</span>
             <h2 className="about-title">Finding talent is one step.<br /><span className="about-question">And then what?</span></h2>
-            <p className="about-body" style={{fontSize:'1.15rem',fontWeight:700}}>Some people keep the <span className="about-how">how</span> a secret. We'd rather show you.</p>
+            <p className="about-body" style={{fontSize:'1.15rem',fontWeight:700}}>Some people keep the <span className="about-how">how</span> a secret.<br />We'd rather <span className="about-how">show</span> you.</p>
             <p className="about-body">We’ll even show you how the work gets done, so you can trust what comes back. You see the scope, the process and the evidence behind the results without having to manage the work yourself.</p>
           </div>
           <div className="about-box-visual"><OpenBox /></div>

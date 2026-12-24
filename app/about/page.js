@@ -18,6 +18,16 @@ export const metadata = {
 };
 
 const styles = `
+.ws-about .about-trusted{background:#fff;color:#0a2342;padding:56px 24px 52px}
+.ws-about .about-trusted-inner{max-width:960px;margin:0 auto;text-align:center}
+.ws-about .about-trusted h2{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:400;margin:0 0 32px}
+.ws-about .about-trusted h3{font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:#99501e;margin:0 0 19px;font-weight:700}
+.ws-about .about-trusted-group+.about-trusted-group{border-top:1px solid #e6e9ee;padding-top:28px;margin-top:26px}
+.ws-about .about-logo-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;list-style:none;padding:0;margin:0 auto;gap:16px 30px}
+.ws-about .about-logo{flex:0 1 178px;min-width:0;height:83px;display:grid;place-items:center;padding:8px 9px}
+.ws-about .about-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:67px;object-fit:contain}
+@media(max-width:560px){.ws-about .about-trusted{padding:40px 18px}.ws-about .about-logo-grid{gap:12px 16px}.ws-about .about-logo{flex-basis:calc(50% - 8px);height:76px}.ws-about .about-logo img{max-height:58px}}
+
 .ws-about .about-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .ws-about .about-outcomes{font-size:clamp(1rem,2.2vw,1.25rem);font-weight:700;text-align:center;line-height:1.7;margin:22px auto 0;color:#fff}
 .ws-about .about-outcomes span{color:#ffd0a6}
@@ -182,18 +192,21 @@ export default function AboutPage() {
       </section>
 
 
-      {/* Clients */}
-      <section style={{ background: '#0A2342', padding: '56px 24px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: 32 }}>Trusted by</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 40 }}>
-            {['/logo-gates-white.svg','/logo-electude.png','/logo-vista.png','/logo-edl-new.svg','/logo-cuboulder-white.png'].map(src => (
-              <img key={src} src={src} alt="" style={{ height: 32, width: 'auto', opacity: 0.6, filter: 'brightness(1.2)', objectFit: 'contain' }} />
-            ))}
-          </div>
+      {/* Trusted by: established customer and school marks already used publicly on the site */}
+      <section className="about-trusted" aria-labelledby="about-trusted-heading">
+        <div className="about-trusted-inner">
+          <h2 id="about-trusted-heading">Trusted by</h2>
+          {[{title:"Customers",items:[["/logos/usnews.png","U.S. News & World Report"],["/logos/wiley.png","Wiley"],["/logo-gates.svg","Gates Foundation"],["/logos/electude.png","Electude"],["/logos/edl.png","Education Design Lab"],["/logo-vista.png","Vista Learning"],["/logo-poolit.jpg","Poolit"]]},
+            {title:"School partners",items:[["/logos/cu.png","University of Colorado Boulder"],["/logos/csu.png","Colorado State University"],["/logos/acc.svg","Arapahoe Community College"],["/logos/nc.png","NC State University"]]}].map(group=>(
+            <div key={group.title} className="about-trusted-group">
+              <h3>{group.title}</h3>
+              <ul className="about-logo-grid">
+                {group.items.map(([src,name])=><li className="about-logo" key={name}><img src={src} alt={name} loading="lazy" /></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
-
       <section className="about-section" style={{textAlign:'center'}}>
         <h2 className="about-title">Ready to get something off your plate?</h2>
         <p className="about-body">Tell us what you need done. We'll talk through the scope and what finished work could look like.</p>

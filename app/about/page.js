@@ -43,7 +43,7 @@ const styles = `
 .ws-about .about-hero{padding:140px 24px 58px;max-width:920px;margin:auto;text-align:center}
 .ws-about .about-hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.55rem);margin:24px 0;line-height:1.13}
 .ws-about .about-mission{max-width:765px;margin:auto;font-size:clamp(1.04rem,2.5vw,1.25rem);line-height:1.6;color:#fff}
-.ws-about .about-mission strong{color:#F08C4E;font-weight:700}
+.ws-about .about-mission strong{display:block;color:#FF9A53;font-family:'WorkSimplrAboutScript',cursive;font-weight:700;font-size:1.75em;line-height:1.15;transform:rotate(-4deg);margin:0 auto .22em}
 .ws-about .about-highlight{color:#F08C4E}
 .ws-about .about-question{font-family:'WorkSimplrAboutScript',cursive;color:#FF9A53;font-size:1.3em;line-height:.96;font-weight:700;display:inline-block;transform:rotate(-5deg);margin-top:.1em;white-space:normal}
 .ws-about .about-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}
@@ -70,7 +70,7 @@ export default function AboutPage() {
       <style>{styles}</style>
       <SiteHeader />
       <section className="about-hero">
-        <p className="about-mission"><strong>Our mission:</strong> Get important work done while giving students real, paid experience doing it.</p>
+        <p className="about-mission"><strong>Our mission:</strong>Get important work done while giving students real, paid experience doing it.</p>
         <span className="about-kicker" style={{marginTop:36,marginBottom:0}}>Our story · Founded 2021</span>
         <h1>We built the workforce we<br /><em className="about-highlight">wished we'd had.</em></h1>
         <div style={{maxWidth:690,margin:'0 auto'}}>

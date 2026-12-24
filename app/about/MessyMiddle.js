@@ -75,22 +75,22 @@ const animationCSS = `
 .ws-about-motion .mm-draw{stroke-dasharray:1;stroke-dashoffset:0}
 .ws-about-motion .mm-burst{opacity:0;transform-origin:0 0;paint-order:stroke fill;stroke:#0a2342;stroke-width:1.5px;stroke-linejoin:round;letter-spacing:.4px}
 .ws-about-motion .mm-playing .mm-draw{stroke-dashoffset:1;animation:mmDraw var(--dur,1s) var(--delay,0s) ease-out forwards}
-.ws-about-motion .mm-playing .mm-in{--dur:.9s}
-.ws-about-motion .mm-playing .mm-0{--dur:2s;--delay:.9s}
-.ws-about-motion .mm-playing .mm-1{--dur:2s;--delay:1.2s}
-.ws-about-motion .mm-playing .mm-2{--dur:2s;--delay:1.5s}
-.ws-about-motion .mm-playing .mm-exit{--delay:3.8s;--dur:.65s}
-.ws-about-motion .mm-playing .mm-straight{--delay:4.3s;--dur:1.25s}
-.ws-about-motion .mm-playing .mm-burst{animation:mmPop .60s var(--delay) both}
-.ws-about-motion .mm-playing .mm-brand{opacity:0;animation:mmAppear .4s 4.05s forwards}
-.ws-about-motion .mm-playing .mm-result{opacity:0;animation:mmAppear .6s 5.25s forwards}
-.ws-about-motion .mm-playing .mm-arrow{opacity:0;animation:mmAppear .15s 5.55s forwards}
+.ws-about-motion .mm-playing .mm-in{--dur:.74s}
+.ws-about-motion .mm-playing .mm-0{--dur:1.64s;--delay:.74s}
+.ws-about-motion .mm-playing .mm-1{--dur:1.64s;--delay:.98s}
+.ws-about-motion .mm-playing .mm-2{--dur:1.64s;--delay:1.73s}
+.ws-about-motion .mm-playing .mm-exit{--delay:3.12s;--dur:.53s}
+.ws-about-motion .mm-playing .mm-straight{--delay:3.53s;--dur:1.02s}
+.ws-about-motion .mm-playing .mm-burst{animation:mmPop .49s var(--delay) both}
+.ws-about-motion .mm-playing .mm-brand{opacity:0;animation:mmAppear .33s 3.32s forwards}
+.ws-about-motion .mm-playing .mm-result{opacity:0;animation:mmAppear .49s 4.30s forwards}
+.ws-about-motion .mm-playing .mm-arrow{opacity:0;animation:mmAppear .12s 4.55s forwards}
 @keyframes mmDraw{to{stroke-dashoffset:0}}
 @keyframes mmAppear{from{opacity:0}to{opacity:1}}
 @keyframes mmPop{0%{opacity:0;transform:translate(0,0) scale(.18) rotate(-12deg)}16%{opacity:1;transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6)) scale(1.12) rotate(var(--angle))}42%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--angle))}76%{opacity:.85;transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55)) scale(.85) rotate(var(--angle))}100%{opacity:0;transform:translate(0,0) scale(.15) rotate(12deg)}}
-.ws-about-motion .mm-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0}
-.ws-about-motion button{font:inherit;font-size:.83rem;border:1px solid rgba(255,152,62,.6);border-radius:999px;background:transparent;color:#ffd0a6;cursor:pointer;padding:7px 16px}
-.ws-about-motion button:focus-visible{outline:2px solid white;outline-offset:3px}
+.ws-about-motion .mm-replay-surface{appearance:none;display:block;width:100%;font:inherit;border:0!important;background:transparent!important;color:inherit;padding:0!important;margin:0;cursor:pointer}
+.ws-about-motion .mm-replay-surface:focus-visible{outline:2px solid #ff983e;outline-offset:4px;border-radius:12px}
+.ws-about-motion .mm-replay-surface>span{display:block}
 @media(max-width:620px){.ws-about-motion{padding:14px 8px 16px}.ws-about-motion .mm-desktop{display:none}.ws-about-motion .mm-mobile{display:block}}
 @media(prefers-reduced-motion:reduce){.ws-about-motion .mm-playing *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.ws-about-motion .mm-playing .mm-burst{opacity:0!important}}
 `;
@@ -112,7 +112,7 @@ function Diagram({ mobile }) {
         <path className="mm-arrow" stroke={colors[0]} d={mobile ? 'M300 324L314 337L328 324' : 'M925 281L941 298L925 315'} />
       </g>
       <text x={mobile ? '26' : '55'} y={mobile ? '116' : '125'} fill="#f5f1e8" fontSize={mobile ? '28' : '24'} fontWeight="700">Find talent.</text>
-      <g transform={origin}>{labels.map(label => <text key={label.text} className="mm-burst" style={{'--delay':label.delay+'s','--dx':(mobile ? label.x*.78 : label.x)+'px','--dy':label.y+'px','--angle':label.a+'deg'}} x="0" y="0" textAnchor="middle" dominantBaseline="middle" fill={label.color} fontSize={mobile ? '29' : '25'} fontWeight="800">{label.text}</text>)}</g>
+      <g transform={origin}>{labels.map(label => <text key={label.text} className="mm-burst" style={{'--delay':(label.delay*.82)+'s','--dx':(mobile ? label.x*.78 : label.x)+'px','--dy':label.y+'px','--angle':label.a+'deg'}} x="0" y="0" textAnchor="middle" dominantBaseline="middle" fill={label.color} fontSize={mobile ? '29' : '25'} fontWeight="800">{label.text}</text>)}</g>
       <g className="mm-brand">
         <rect x={mobile ? '205' : '530'} y={mobile ? '274' : '274'} width={mobile ? '218' : '172'} height="48" rx="24" fill="#ff983e"/>
         <text x={mobile ? '314' : '616'} y={mobile ? '305' : '304'} textAnchor="middle" fill="#0a2342" fontSize={mobile ? '26' : '20'} fontWeight="700">Work Simplr</text>
@@ -146,11 +146,9 @@ export default function MessyMiddle() {
   return (
     <figure className="ws-about-motion" ref={ref} aria-label="Find talent. Scope, onboard, train, pay, manage and check the work. Work Simplr manages the messy middle. We clear your plate. You make the call.">
       <style>{animationCSS}</style>
-      <div key={run} className={playing ? 'mm-playing' : ''}><Diagram mobile={false}/><Diagram mobile={true}/></div>
-      <div className="mm-controls">
-        <button type="button" onClick={()=>{setPlaying(true);setRun(n=>n+1)}}>↻ Replay</button>
-        <button type="button" onClick={()=>setPlaying(false)}>Show final frame</button>
-      </div>
+      <button className="mm-replay-surface" type="button" aria-label="Replay the messy-middle animation" title="Replay animation" onClick={()=>{setPlaying(true);setRun(n=>n+1)}}>
+        <span key={run} className={playing ? 'mm-playing' : ''}><Diagram mobile={false}/><Diagram mobile={true}/></span>
+      </button>
     </figure>
   );
 }
@@ -160,45 +158,55 @@ const boxCSS = `
 .ws-about-openbox{margin:0;width:100%;text-align:center}
 .ws-about-openbox svg{display:block;width:100%;height:auto;overflow:visible}
 .ws-about-openbox .box-lid-closed{opacity:0}
+.ws-about-openbox .box-replay-surface{appearance:none;background:transparent!important;border:0!important;width:100%;display:block;color:inherit;font:inherit;cursor:pointer;padding:0!important;margin:0}
+.ws-about-openbox .box-replay-surface:focus-visible{outline:2px solid #ff983e;outline-offset:4px;border-radius:12px}
+.ws-about-openbox .box-waiting .box-lid-closed{opacity:1}
+.ws-about-openbox .box-waiting .box-flap,.ws-about-openbox .box-waiting .box-word,.ws-about-openbox .box-waiting .box-rays{opacity:0}
 .ws-about-openbox .box-flap{transform-box:fill-box;transform-origin:center bottom}
 .ws-about-openbox .box-word{transform-origin:0 0}
-.ws-about-openbox .box-playing .box-lid-closed{opacity:1;animation:boxClosed .42s .18s ease-in forwards}
-.ws-about-openbox .box-playing .box-flap{opacity:0;animation:boxOpen .60s .30s cubic-bezier(.2,.75,.3,1) forwards}
+.ws-about-openbox .box-playing .box-lid-closed{opacity:1;animation:boxClosed .55s .6s ease-in forwards}
+.ws-about-openbox .box-playing .box-flap{opacity:0;animation:boxOpen .65s .8s cubic-bezier(.2,.75,.3,1) forwards}
 .ws-about-openbox .box-playing .box-word{opacity:0;animation:boxReveal .70s var(--delay) cubic-bezier(.2,.75,.3,1) forwards}
-.ws-about-openbox .box-playing .box-rays{opacity:0;animation:boxRay .5s 1.15s forwards}
+.ws-about-openbox .box-playing .box-rays{opacity:0;animation:boxRay .5s 1.5s forwards}
 @keyframes boxClosed{to{opacity:0}}
 @keyframes boxOpen{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
 @keyframes boxReveal{from{opacity:0;transform:translateY(var(--rise)) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes boxRay{to{opacity:.5}}
-@media(prefers-reduced-motion:reduce){.ws-about-openbox .box-playing .box-flap,.ws-about-openbox .box-playing .box-word{animation:none!important;opacity:1!important;transform:none} .ws-about-openbox .box-playing .box-rays{animation:none!important;opacity:.5!important}.ws-about-openbox .box-playing .box-lid-closed{opacity:0!important}}
+@media(prefers-reduced-motion:reduce){.ws-about-openbox .box-waiting .box-flap,.ws-about-openbox .box-waiting .box-word{opacity:1!important}.ws-about-openbox .box-waiting .box-rays{opacity:.5!important}.ws-about-openbox .box-waiting .box-lid-closed{opacity:0!important}.ws-about-openbox .box-playing .box-flap,.ws-about-openbox .box-playing .box-word{animation:none!important;opacity:1!important;transform:none} .ws-about-openbox .box-playing .box-rays{animation:none!important;opacity:.5!important}.ws-about-openbox .box-playing .box-lid-closed{opacity:0!important}}
 `;
 
 const boxWords = [
- {text:'Scope',x:142,y:49,angle:-8,color:'#ffd0a6',delay:.95},
- {text:'Recruit',x:260,y:39,angle:0,color:'#ff983e',delay:1.09},
+ {text:'Scope',x:142,y:49,angle:-8,color:'#ffd0a6',delay:1.45},
+ {text:'Recruit',x:260,y:39,angle:0,color:'#ff983e',delay:1.59},
  {text:'Train',x:378,y:55,angle:8,color:'#ffd0a6',delay:1.23},
- {text:'Manage',x:138,y:102,angle:-5,color:'#8fb8e6',delay:1.37},
- {text:'Pay / EOR',x:260,y:110,angle:0,color:'#ffd0a6',delay:1.51},
- {text:'Quality checks',x:380,y:105,angle:7,color:'#8fb8e6',delay:1.65}
+ {text:'Manage',x:138,y:102,angle:-5,color:'#8fb8e6',delay:1.87},
+ {text:'Pay / EOR',x:260,y:110,angle:0,color:'#ffd0a6',delay:2.01},
+ {text:'Quality checks',x:380,y:105,angle:7,color:'#8fb8e6',delay:2.15}
 ];
 
 export function OpenBox() {
   const ref=useRef(null);
-  const [playing,setPlaying]=useState(false);
+  const [phase,setPhase]=useState('static');
+  const [run,setRun]=useState(0);
   useEffect(()=>{
     const el=ref.current;
     if(!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if(!('IntersectionObserver' in window)){setPlaying(true);return;}
+    setPhase('waiting');
+    if(!('IntersectionObserver' in window)){setPhase('playing');return;}
     const observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){setPlaying(true);observer.disconnect();}
-    },{threshold:.35});
+      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.60)){
+        setPhase('playing');setRun(n=>n+1);observer.disconnect();
+      }
+    },{threshold:.6});
     observer.observe(el);
     return ()=>observer.disconnect();
   },[]);
+  const replay=()=>{setPhase('playing');setRun(n=>n+1)};
   return (
     <figure className="ws-about-openbox" ref={ref} aria-label="The Work Simplr black box opens to reveal scoping, recruiting, training, managing, payment and quality checks.">
       <style>{boxCSS}</style>
-      <svg className={playing?'box-playing':''} viewBox="0 0 520 330" aria-hidden="true" focusable="false">
+      <button className="box-replay-surface" type="button" aria-label="Replay the black box animation" title="Replay animation" onClick={replay}>
+      <svg key={run} className={phase==='playing'?'box-playing':phase==='waiting'?'box-waiting':''} viewBox="0 0 520 330" aria-hidden="true" focusable="false">
         <g fill="none" stroke="#ff982f" strokeWidth="2.2" strokeLinejoin="round">
           <path fill="#000000" d="M96 183 259 132 421 183 259 240Z"/>
           <path fill="#000000" d="M96 183 259 240 259 313 96 254Z"/>
@@ -214,6 +222,7 @@ export function OpenBox() {
         <text x="173" y="235" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(20 173 235)">Work</text>
         <text x="338" y="241" fill="#ff983e" fontSize="20" fontWeight="700" textAnchor="middle" transform="rotate(-20 338 241)">Simplr</text>
       </svg>
+      </button>
     </figure>
   );
 }

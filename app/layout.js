@@ -1,5 +1,6 @@
 import './globals.css';
 import Script from 'next/script';
+import ProductionAnalytics from './components/ProductionAnalytics';
 
 export const metadata = {
   metadataBase: new URL('https://worksimplr.com'),
@@ -120,7 +121,10 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ProductionAnalytics />
+      </body>
     </html>
   );
 }

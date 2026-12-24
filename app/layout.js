@@ -15,7 +15,7 @@ const organizationSchema = {
   "url": "https://worksimplr.com",
   "logo": "https://worksimplr.com/logo.png",
   "description": "AI-powered project delivery platform that matches employers with vetted college talent for short-term projects delivered in 2–4 weeks.",
-  "foundingDate": "2023",
+  "foundingDate": "2021",
   "sameAs": [
     "https://www.linkedin.com/company/68873365/",
     "https://www.facebook.com/worksimplrUS/",

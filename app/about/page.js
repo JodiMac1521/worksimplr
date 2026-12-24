@@ -35,6 +35,7 @@ const styles = `
 .ws-about .about-mission{max-width:765px;margin:auto;font-size:clamp(1.04rem,2.5vw,1.25rem);line-height:1.6;color:#fff}
 .ws-about .about-mission strong{color:#F08C4E;font-weight:700}
 .ws-about .about-highlight{color:#F08C4E}
+.ws-about .about-question{font-family:'WorkSimplrAboutScript',cursive;color:#FF9A53;font-size:1.3em;line-height:.96;font-weight:700;display:inline-block;transform:rotate(-5deg);margin-top:.1em;white-space:normal}
 .ws-about .about-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}
 .ws-about .about-black-box{width:100%;height:auto;display:block;border-radius:18px;border:1px solid rgba(224,123,57,.28);background:#081A30}
 .ws-about .about-how{font-family:'WorkSimplrAboutScript',cursive;color:#FF9A53;font-size:1.6em;line-height:.8;font-weight:700;display:inline-block;transform:rotate(-7deg);white-space:nowrap;margin:0 .05em}
@@ -60,7 +61,7 @@ export default function AboutPage() {
       <SiteHeader />
       <section className="about-hero">
         <p className="about-mission"><strong>Our mission:</strong> Get important work done while giving students real, paid experience doing it.</p>
-        <span className="about-kicker" style={{marginTop:36,marginBottom:0}}>Our story</span>
+        <span className="about-kicker" style={{marginTop:36,marginBottom:0}}>Our story · Founded 2021</span>
         <h1>We built the workforce we <em className="about-highlight">wished we'd had.</em></h1>
         <div style={{maxWidth:690,margin:'0 auto'}}>
           <p className="about-body">After years of building products, we knew finding people was only the beginning. Someone still had to scope the work, train the team, manage the project and check the results. Even getting people paid could turn into a four-month procurement nightmare.</p>
@@ -95,7 +96,7 @@ export default function AboutPage() {
         <div className="about-split">
           <div>
             <span className="about-kicker">The difference</span>
-            <h2 className="about-title">Finding talent is one step.<br /><span className="about-highlight">And then what?</span></h2>
+            <h2 className="about-title">Finding talent is one step.<br /><span className="about-question">And then what?</span></h2>
             <p className="about-body" style={{fontSize:'1.15rem',fontWeight:700}}>Some people keep the <span className="about-how">how</span> a secret. We'd rather show you.</p>
             <p className="about-body">We’ll even show you how the work gets done, so you can trust what comes back. You see the scope, the process and the evidence behind the results without having to manage the work yourself.</p>
           </div>
@@ -131,9 +132,9 @@ export default function AboutPage() {
       <section className="about-section" style={{textAlign:'center'}}>
         <span className="about-kicker">Our reach</span>
         <div className="about-reach">
+          <div><strong>$1M+</strong><span>Paid to students</span></div>
           <div><strong>15,000+</strong><span>Projects</span></div>
           <div><strong>1,000+</strong><span>School partners</span></div>
-          <div><strong>2021</strong><span>Founded</span></div>
         </div>
       </section>
 

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import MessyMiddle, { OpenBox, StudentPayCount } from './MessyMiddle';
 
 const SERIF = "'DM Serif Display', serif";
-const title = 'About Work Simplr | On-demand student workforce';
-const description = 'Meet the team behind Work Simplr. We run market research, test products, and clean up data with managed, paid student teams.';
+const title = 'About Work Simplr | Managed Projects & Student Teams';
+const description = 'Work Simplr delivers managed market research, product and usability testing, and data cleanup through paid, on-demand student teams. See how we run the work.';
 const image = { url: '/og-work-simplr.png', width: 1200, height: 630, alt: 'Work Simplr: on-demand student workforce' };
 const BOOK = 'https://calendar.app.google/9bunhtmcgdNbGzwr8';
 
@@ -99,6 +99,7 @@ export default function AboutPage() {
         </div>
         <MessyMiddle />
         <p className="about-outcomes">Finished work. <span>Evidence you can trust.</span> Timely decisions.</p>
+        <p style={{textAlign:'center',marginTop:18,marginBottom:0}}><Link className="about-student" href="/case-studies">See how clients put our work to use.</Link></p>
       </section>
 
       <div className="about-divider" />

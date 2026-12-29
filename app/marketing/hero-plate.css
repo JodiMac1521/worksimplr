@@ -43,7 +43,7 @@
 .ws-release-home .ws-plate-next .wrap{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;flex-wrap:wrap}
 .ws-release-home .ws-plate-next h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,2.7vw,2.1rem);line-height:1.3;letter-spacing:-.02em}
 .ws-release-home .ws-plate-next h2 em,.ws-release-home .plate-prompt em{font-family:Caveat,'Segoe Print',cursive;font-size:1em;font-weight:700;font-style:normal;color:#b6531a;letter-spacing:0}
-.ws-release-home .plate-prompt em{font-size:1.5em;line-height:1}
+.ws-release-home .plate-prompt em{font-size:1.5em;line-height:1;color:#ff9c56}
 .ws-release-home .ws-plate-next a{font-size:.96rem;font-weight:700;color:#975021;text-decoration:underline;text-underline-offset:3px}
 .ws-release-home .ws-plate-details{background:#fffaf2;color:#0a2342;padding:35px 0}
 .ws-release-home .ws-plate-details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px}

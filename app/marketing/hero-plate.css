@@ -1,0 +1,84 @@
+/* Approved V7: category, buyer relief, student impact, accessible proof. */
+.ws-release-home #solution.ws-plate-hero{background:#0a2342;color:#fffaf2;padding:38px 0 35px}
+.ws-release-home #solution.ws-plate-hero .wrap{width:min(1212px,calc(100% - 64px));grid-template-columns:minmax(0,1.14fr) minmax(0,.91fr);gap:40px;align-items:center}
+.ws-release-home .ws-plate-copy{min-width:0}
+.ws-release-home #solution .ws-plate-question{font-family:Caveat,'Segoe Print',cursive;font-size:clamp(2rem,3.8vw,3rem);font-weight:700;line-height:1.1;color:#ff9c56;margin:0 0 12px;letter-spacing:0}
+.ws-release-home #solution h1.hero-positioning-v2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.9rem,4.4vw,3.85rem);letter-spacing:-.035em;line-height:1.04;max-width:none;text-wrap:initial;margin:0 0 20px}
+.ws-release-home #solution .ws-plate-benefit{font-size:clamp(1.15rem,1.77vw,1.43rem);font-weight:700;line-height:1.35;margin:0 0 5px}
+.ws-release-home #solution .ws-plate-mission{font-size:clamp(1.1rem,1.7vw,1.4rem);font-weight:500;line-height:1.35;margin:0 0 21px}
+.ws-release-home .ws-plate-services{display:flex;flex-wrap:wrap;gap:5px 13px;list-style:none;padding:0;margin:0 0 22px;align-items:baseline;font-size:1.02rem;font-weight:650;color:#d6e1ee}
+.ws-release-home .ws-plate-services li{display:inline-flex;align-items:baseline;gap:13px}
+.ws-release-home .ws-plate-services li:not(:last-child)::after{content:'·';color:#ff9c56}
+.ws-release-home .ws-plate-services a{text-decoration:underline;text-underline-offset:3px}
+.ws-release-home .ws-plate-services a:hover{color:#ffb071}
+.ws-release-home #solution .hero-book{gap:14px;padding:13px 20px;min-height:47px;font-size:1.02rem;color:#0a2342}
+.ws-release-home .ws-plate-note{color:#b8c9da;margin-top:10px;font-size:.9rem}
+.ws-release-home .ws-plate-visual{margin:0;min-width:0}
+.ws-release-home .ws-plate-visual>img{width:100%;height:auto;max-height:355px;object-fit:contain;display:block;margin:0 auto 7px}
+.ws-release-home .ws-plate-result{display:flex;align-items:center;gap:13px;padding:12px 18px;background:#163859;border:1px solid #426280;border-radius:12px;max-width:440px;margin:0 auto}
+.ws-release-home .ws-result-check{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#ff9c56;color:#0a2342;border-radius:50%;font-weight:850;font-size:22px}
+.ws-release-home .ws-plate-result strong{display:block;font-size:1.23rem;line-height:1.28;color:#fffaf2}
+.ws-release-home .ws-plate-result div>span{display:block;color:#ffb071;font-size:1.03rem;font-weight:700}
+.ws-release-home .ws-timing-note{max-width:440px;margin:8px auto 0;color:#b8c9da;font-size:.8rem;line-height:1.3}
+.ws-release-home .trust-rail{background:#fff;color:#0a2342;border:0;border-bottom:1px solid #e1e5e8;min-height:84px;padding:0 max(24px,calc((100vw - 1212px)/2));gap:22px}
+.ws-release-home .ws-retention{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;border-right:1px solid #d9dfe3;padding:7px 22px 7px 0}
+.ws-release-home .ws-retention strong{font-size:2.15rem;font-weight:800;line-height:1;letter-spacing:-.025em}
+.ws-release-home .ws-retention span{font-size:.81rem;font-weight:700;white-space:nowrap;color:#435469}
+.ws-release-home .trust-rail .rail-tag{color:#637487;border-left:1px solid #d9dfe3;padding-left:12px}
+.ws-release-home .trust-rail .rail-track{mix-blend-mode:normal}
+.ws-release-home .trust-rail .rail-set{gap:27px;padding:6px 27px 6px 12px}
+.ws-release-home .trust-rail .rail-mark{width:112px;height:55px}
+.ws-release-home .trust-rail .rail-mark img,.ws-release-home .trust-rail .rail-mark img[src$="acc.svg"],.ws-release-home .trust-rail .rail-mark img[src$="electude.png"],.ws-release-home .trust-rail .rail-mark img[src$="usnews.png"]{filter:none;max-height:48px;max-width:100%}
+.ws-release-home .trust-rail .rail-mark img[src$="logo-poolit.jpg"]{filter:none;clip-path:none;transform:none;width:auto;max-height:48px;max-width:100%;object-fit:contain}
+.ws-release-home .trust-rail>label{background:white;border:1px solid #bac8d4;color:#637487;margin:0;min-width:44px;min-height:44px}
+.ws-release-home .trust-rail>input:focus-visible+label{outline:2px solid #0a2342;outline-offset:3px}
+.ws-release-home .ws-student-impact{background:#f3ece0;color:#0a2342;border-top:4px solid #ff8a3c;border-bottom:1px solid #d9dfe3;padding:14px 0 28px}
+.ws-release-home .ws-student-impact .wrap,.ws-release-home .ws-plate-next .wrap{width:min(1212px,calc(100% - 64px))}
+.ws-release-home .ws-student-impact h2{font-family:system-ui,sans-serif;font-size:.77rem;font-weight:750;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#6d5743;margin:0 0 13px}
+.ws-release-home .ws-impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+.ws-release-home .ws-impact-grid>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:3px 0 3px 18px;border-left:2px solid #e07b39;min-width:0}
+.ws-release-home .ws-impact-grid dt{color:#435469;font-size:1rem;line-height:1.4;font-weight:550}
+.ws-release-home .ws-impact-grid dd{font-size:clamp(2.1rem,3.3vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.04em;margin:0;color:#0a2342}
+.ws-release-home .ws-plate-next{background:#fbf8f0;color:#0a2342;padding:22px 0}
+.ws-release-home .ws-plate-next .wrap{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;flex-wrap:wrap}
+.ws-release-home .ws-plate-next h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,2.7vw,2.1rem);line-height:1.3;letter-spacing:-.02em}
+.ws-release-home .ws-plate-next h2 em,.ws-release-home .plate-prompt em{font-family:Caveat,'Segoe Print',cursive;font-size:1em;font-weight:700;font-style:normal;color:#b6531a;letter-spacing:0}
+.ws-release-home .ws-plate-next a{font-size:.96rem;font-weight:700;color:#975021;text-decoration:underline;text-underline-offset:3px}
+.ws-release-home .ws-plate-details{background:#fffaf2;color:#0a2342;padding:35px 0}
+.ws-release-home .ws-plate-details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.ws-release-home .ws-plate-details h2{font-family:Georgia,serif;font-size:clamp(1.7rem,2.8vw,2.35rem);margin:0 0 10px}
+.ws-release-home .ws-plate-details p,.ws-release-home .ws-plate-details ul{margin:6px 0;font-size:1rem;line-height:1.55}
+.ws-release-home .ws-plate-details ul{padding-left:21px;margin-bottom:12px}
+.ws-release-home .ws-plate-details a{font-weight:700;text-decoration:underline;color:#975021}
+@media(max-width:900px){
+ .ws-release-home #solution.ws-plate-hero .wrap{gap:24px}
+ .ws-release-home .ws-plate-visual>img{max-height:300px}
+}
+@media(max-width:760px){
+ .ws-release-home #solution.ws-plate-hero{padding:31px 0 27px}
+ .ws-release-home #solution.ws-plate-hero .wrap,.ws-release-home .ws-student-impact .wrap,.ws-release-home .ws-plate-next .wrap{width:calc(100% - 34px);grid-template-columns:1fr;gap:22px}
+ .ws-release-home #solution h1.hero-positioning-v2{font-size:clamp(2.5rem,8.4vw,3.8rem);margin-bottom:14px}
+ .ws-release-home #solution .hero-second-line-review{display:block;margin-top:1px}
+ .ws-release-home #solution .ws-plate-question{font-size:clamp(1.95rem,7vw,2.6rem);margin-bottom:7px}
+ .ws-release-home .ws-plate-services{font-size:.9rem;gap:3px 9px;margin-bottom:16px}
+ .ws-release-home .ws-plate-services li{gap:9px}
+ .ws-release-home #solution .ws-plate-mission{margin-bottom:13px}
+ .ws-release-home .ws-plate-visual>img{max-height:225px}
+ .ws-release-home .ws-plate-result{padding:9px 11px;gap:10px}
+ .ws-release-home .ws-plate-result strong{font-size:1.05rem}
+ .ws-release-home .ws-plate-result div>span{font-size:.95rem}
+ .ws-release-home .trust-rail{padding:0 12px;gap:10px;min-height:79px}
+ .ws-release-home .ws-retention{padding-right:10px}
+ .ws-release-home .ws-retention strong{font-size:1.7rem}
+ .ws-release-home .ws-retention span{font-size:.67rem;white-space:normal;max-width:76px;line-height:1.2}
+ .ws-release-home .trust-rail .rail-set{gap:15px;padding:5px 15px}
+ .ws-release-home .trust-rail .rail-mark{width:94px;height:48px}
+ .ws-release-home .ws-impact-grid{grid-template-columns:1fr;gap:14px}
+ .ws-release-home .ws-impact-grid>div{padding-left:14px;gap:0}
+ .ws-release-home .ws-impact-grid dd{font-size:2rem}
+ .ws-release-home .ws-impact-grid dt{font-size:.92rem}
+ .ws-release-home .ws-student-impact{padding:16px 0 23px}
+ .ws-release-home .ws-plate-next .wrap{gap:8px}
+ .ws-release-home .ws-plate-details .wrap{grid-template-columns:1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.ws-release-home .trust-rail .rail-track{animation:none}}

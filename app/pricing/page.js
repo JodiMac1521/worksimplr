@@ -172,7 +172,7 @@ export default function PricingPage() {
               ['QA built in', '✗', '✗', '✓ Every sprint'],
               ['Predictable cost', '✗ hourly', '✗ varies', '✓ Fixed price'],
               ['Management overhead', 'High', 'Medium', 'None'],
-              ['Talent pipeline', 'Their network', 'Public marketplace', '590+ school partners'],
+              ['Talent pipeline', 'Their network', 'Public marketplace', 'Reach across 1,000 schools'],
             ].map((row, ri) => row.map((cell, ci) => (
               <div key={`${ri}-${ci}`} style={{ padding: '11px 16px', borderBottom: '1px solid rgba(255,255,255,0.05)', background: ci === 3 ? 'rgba(224,123,57,0.05)' : ri % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent', color: ci === 3 ? 'rgba(255,255,255,0.9)' : ci === 0 ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.4)', textAlign: ci > 0 ? 'center' : 'left', fontSize: '0.83rem', fontWeight: ci === 3 ? 500 : 400 }}>{cell}</div>
             )))}

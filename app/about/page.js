@@ -120,9 +120,9 @@ export default function AboutPage() {
       <section className="about-section" style={{textAlign:'center'}}>
         <span className="about-kicker">Our reach</span>
         <div className="about-reach">
-          <div><StudentPayCount /><span>Paid to students</span></div>
-          <div><strong>15,000+</strong><span>Projects</span></div>
-          <div><strong>1,000+</strong><span>School partners</span></div>
+          <div><StudentPayCount /><span>Paid to students through 2026</span></div>
+          <div><strong>5,000+</strong><span>Paid student-project assignments</span></div>
+          <div><strong>1,000</strong><span>Schools reached</span></div>
         </div>
       </section>
 

@@ -12,7 +12,13 @@ export function GET() {
   const output = html
     .replace('</head>', `<style>${footerCss}
 .ws-release-home footer{padding-block:0}.ws-release-home .release-footer{justify-content:flex-start}
-${css}\n${readFileSync(path.join(process.cwd(), 'app', 'marketing', 'mobile-cleanup.css'), 'utf8')}</style></head>`)
+${css}\n${readFileSync(path.join(process.cwd(), 'app', 'marketing', 'mobile-cleanup.css'), 'utf8')}
+/* V2 typography: preserve technical monospace, script and existing sizes and layout. */
+:root{--display:'DM Serif Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:var(--display);font-weight:400}
+h3{font-family:var(--body);font-weight:700}
+.eyebrow,.card .deliv span,.cat-head .count,.drawer h4{font-family:var(--body)}
+</style></head>`)
     .replace(/<footer\b[\s\S]*?<\/footer>/, () => siteFooterMarkup)
     .replace('<body>', `<body><header class="ws-site-header">${siteHeaderContents({ isLibrary: true })}</header>`);
   return new Response(output, {

@@ -125,6 +125,22 @@ const homepagePolish = `
 /* Standardize existing homepage text accents on dark surfaces, leaving light-background copy legible. */
 .ws-release-home #solution .ws-plate-question,.ws-release-home .plate-prompt em,.ws-release-home .ws-plate-result div>span{color:#ff8a3c}
 .ws-release-home .ws-plate-details a{color:#102943;text-decoration-color:#ff8a3c}
+/* V2 typography, scoped to existing major headings. Keep script positions, sizes and colors. */
+.ws-release-home #solution h1.hero-positioning-v2,
+.ws-release-home .ws-plate-details h2,
+.ws-release-home .journey h2,
+.ws-release-home .comparison h2,
+.ws-release-home .examples-head h2,
+.ws-release-home .proof h2,
+.ws-release-home > .example-proof h2 {
+  font-family:'DM Serif Display',Georgia,serif;
+  font-weight:400;
+}
+.ws-release-home .ws-v9-proof-inner h2,.ws-release-home .ws-v9-logo-group h2,
+.ws-release-home h3,.ws-release-home .button,.ws-release-home button,
+.ws-release-home .example-media .video-heading {
+  font-family:'DM Sans',system-ui,sans-serif;
+}
 `;
 
 export default function Home() {

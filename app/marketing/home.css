@@ -271,3 +271,6 @@
 .ws-release-home .proof .example-media .video-heading{width:100%}
 /* These sections sit outside main, so they miss its light heading color. */
 .ws-release-home > .example-proof h2{color:#f4f8ff}
+
+/* V2 body typography, also used by shared footer. */
+.ws-release-home{font-family:'DM Sans',system-ui,sans-serif}

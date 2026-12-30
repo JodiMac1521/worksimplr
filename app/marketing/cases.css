@@ -59,3 +59,7 @@
 .ws-release-cases .release-nav .brand img{width:27px;height:26px}
 .ws-release-cases .release-nav .release-book{font-size:.76rem;padding:7px 8px}
 .ws-release-cases .release-menu summary{font-size:.8rem}}
+/* Brand Kit V2: titles use the serif; ordinary content and cards use DM Sans. */
+div.ws-release-cases{font-family:'DM Sans',system-ui,sans-serif}
+div.ws-release-cases h1,div.ws-release-cases h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+div.ws-release-cases h3,div.ws-release-cases .button{font-family:'DM Sans',system-ui,sans-serif}

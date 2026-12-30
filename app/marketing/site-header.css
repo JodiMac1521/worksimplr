@@ -21,3 +21,8 @@
  .ws-site-header .ws-header-book{font-size:.76rem;padding:7px 8px;min-width:0}
  .ws-header-menu summary{font-size:.8rem}
 }
+
+/* Self-host the brand faces to cover the static Project Library without relaxing its CSP. */
+@font-face{font-family:'DM Serif Display';src:url('/review-media/DMSerifDisplay-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/review-media/DMSans-Variable.ttf') format('truetype');font-weight:100 1000;font-style:normal;font-display:swap}
+.ws-site-header,.ws-site-header .ws-header-book{font-family:'DM Sans',system-ui,sans-serif}

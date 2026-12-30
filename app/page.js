@@ -29,9 +29,32 @@ const approvedHero = `<section class="hero ws-plate-hero" id="solution" aria-lab
   </div>
 </section>`;
 
+const customerProof = `<section class="ws-customer-proof" aria-label="Customer proof"><div class="wrap">
+  <div class="ws-retention"><strong>90%</strong><span>Customer retention</span></div>
+  <div class="ws-proof-customers">
+    <p class="ws-proof-label">Customers</p>
+    <ul class="ws-proof-logos" role="list">
+      <li><img src="/logos/usnews.png" alt="U.S. News &amp; World Report"></li>
+      <li><img src="/logos/wiley.png" alt="Wiley"></li>
+      <li><img src="/logos/edl.png" alt="Education Design Lab"></li>
+      <li><img src="/logos/electude.png" alt="Electude"></li>
+    </ul>
+  </div>
+  <a class="ws-more-customers" href="/about#about-trusted-heading">More customers <span aria-hidden="true">→</span></a>
+</div></section>`;
+
 const impact = `<section class="ws-student-impact" aria-labelledby="impact-title"><div class="wrap">
   <h2 id="impact-title">Student impact</h2>
   <dl class="ws-impact-grid"><div><dt>Paid to students through 2026</dt><dd>$1M+</dd></div><div><dt>Paid student-project assignments</dt><dd>5,000+</dd></div><div><dt>Schools reached</dt><dd>1,000</dd></div></dl>
+  <div class="ws-school-proof">
+    <p class="ws-proof-label">Schools</p>
+    <ul class="ws-proof-logos" role="list">
+      <li><img src="/logos/cu.png" alt="CU Boulder" loading="lazy"></li>
+      <li><img src="/logos/csu.png" alt="Colorado State University" loading="lazy"></li>
+      <li><img src="/logos/acc.svg" alt="Arapahoe Community College" loading="lazy"></li>
+      <li><img src="/logos/nc.png" alt="NC State University" loading="lazy"></li>
+    </ul>
+  </div>
 </div></section>
 <section class="ws-plate-next"><div class="wrap"><h2>What’s on <em>your</em> plate?</h2><a href="#examples">Explore real project examples <span aria-hidden="true">→</span></a></div></section>`;
 
@@ -43,17 +66,9 @@ const detailedProof = `<section class="ws-plate-details"><div class="wrap">
 const heroPattern = /<section class="hero" id="solution">[\s\S]*?<\/section>/;
 const trustPattern = /(<aside class="techstars-banner"[\s\S]*?<\/aside>)(<section class="trust-rail"[\s\S]*?<\/section>)/;
 if (!heroPattern.test(markup) || !trustPattern.test(markup)) throw new Error('Expected Work Simplr homepage sections not found');
-function reorderLogos(rail) {
-  // Keep all existing logos, labels, alt text and pause controls; lead with customer proof.
-  return rail.replace(/(<ul class="rail-set"[^>]*>)([\s\S]*?)(<\/ul>)/g, (all, start, list, end) => {
-    const customerStart = list.indexOf('<li class="rail-tag">Customers</li>');
-    if (customerStart < 0) return all;
-    return start + list.slice(customerStart) + list.slice(0, customerStart) + end;
-  }).replace('<div class="rail-window">', '<div class="ws-retention"><strong>90%</strong><span>Customer retention</span></div><div class="rail-window">');
-}
 const homepageMarkup = markup
   .replace(heroPattern, () => approvedHero)
-  .replace(trustPattern, (_, accelerator, rail) => reorderLogos(rail) + impact + accelerator + detailedProof)
+  .replace(trustPattern, (_, accelerator) => customerProof + impact + accelerator + detailedProof)
   .replace('<p class="plate-prompt">What’s on your plate?</p>', '<p class="plate-prompt">What’s on <em>your</em> plate?</p>');
 const headerMarkup = siteHeaderContents()
   .replace('Book 15 minutes. Clear your plate.', 'Talk through a project')
